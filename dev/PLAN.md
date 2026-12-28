@@ -13,7 +13,7 @@ Steps 0 and 1 are approved to build. For later steps, propose a short plan first
 "TV guide": see `dev/design/` for Home (Guide), Now playing, Cast and info (Info) and Actor.
 - Yellow #ffdf6b, navy #1b1f4b, pink #ff6f82, teal #8fd0c6. Barlow Condensed 700 for headings, Barlow for text. Bundle the fonts with the app.
 - Colours are hard-coded (red in 30 files, zinc 550+ times). Move them to theme variables in `layout.css` first.
-- Tabs: Home, Discover, Calendar, Watchlist, More. Search moves to the header, Remote into Now playing.
+- Tabs: keep Home, Discover, Search, Calendar, Remote and More, with their symbols (the owner's decision after seeing step 1; the mock-ups show words). Remote is in Now playing too.
 - Keep Edit Home working. "Coming up for you" is new on Home.
 
 ## Build order

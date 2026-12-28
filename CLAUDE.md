@@ -111,7 +111,8 @@ All user data lives in MDBList; Watchdeck stores nothing of its own except:
 - **UI:**
   - Colours and fonts are theme tokens in `layout.css` (`page`, `ink`, `night`, `pink`, `teal`…): use
     those, not Tailwind's palette. The look follows `dev/design`.
-  - Bottom `TabBar` on phones (Home, Discover, Calendar, Watchlist, More); the Now playing bar
+  - Bottom `TabBar` on phones (Home, Discover, Search, Calendar, Remote, More, with icons: the owner's
+    choice over the words in `dev/design`); the Now playing bar
     (`components/nowplaying/`) sits above it. Heights: `--tabs` and `--mini`.
   - Now playing's screens are shallow history entries (`page.state.now`, `lib/player.svelte.ts`), so
     Back closes them.
