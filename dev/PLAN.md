@@ -2,7 +2,7 @@
 
 The agreed plan for this fork of `aLderzz/watchdeck` (MIT, forked at 0.10.0, 9a2b24a). `CLAUDE.md` applies, including one feature per session, a branch per feature, and asking before merging. Where the two differ, this file wins: this fork's owner tracks with **Trakt**.
 
-Steps 0 and 1 are approved to build. For later steps, propose a short plan first.
+Steps 0 to 2 are built, in pull requests 1 to 3. The job to do now is always in `dev/NEXT.md`, which is already approved. For anything else, propose a short plan first.
 
 ## The setup
 - Target: a Raspberry Pi 4 or 5 on LibreELEC. **Support and test for both.** **Everything must work on both Trakt and MDBList.** Where a service can't supply something, hide it.
@@ -10,11 +10,10 @@ Steps 0 and 1 are approved to build. For later steps, propose a short plan first
 - The owner does the final check on the real Pi, and approves every merge.
 
 ## Design
-"TV guide": see `dev/design/` for Home (Guide), Now playing, Cast and info (Info) and Actor.
-- Yellow #ffdf6b, navy #1b1f4b, pink #ff6f82, teal #8fd0c6. Barlow Condensed 700 for headings, Barlow for text. Bundle the fonts with the app.
-- Colours are hard-coded (red in 30 files, zinc 550+ times). Move them to theme variables in `layout.css` first.
-- Tabs: keep Home, Discover, Search, Calendar, Remote and More, with their symbols (the owner's decision after seeing step 1; the mock-ups show words). Remote is in Now playing too.
-- Keep Edit Home working. "Coming up for you" is new on Home.
+**Black glass**, approved 28 December 2026: see `dev/NEXT.md` and `dev/design/black-glass/`. It replaces the yellow "TV guide" look from step 1.
+- Tabs: keep Home, Discover, Search, Calendar, Remote and More, with their symbols.
+- The Remote page stays as the original, apart from colours.
+- Keep Edit Home working.
 
 ## Build order
 0. **Memory fix.** Already on the branch `claude/clear-expired-titles`: expired TMDB titles were never freed. Run the checks on it, then open a pull request to this fork's `main`.
@@ -25,6 +24,7 @@ Steps 0 and 1 are approved to build. For later steps, propose a short plan first
    - Without an in-memory copy of the current title, the poll would call TMDB every 2 seconds.
    - Tapping an actor makes one live call (`person/{id}` with `combined_credits`), not kept after the page closes. "You've seen them in" comes from watched IDs already loaded.
    - Guest stars cost one call per episode. No TMDB ID from Kodi: hide the button. Show the series summary, not the episode's (spoilers).
+   - Then: **the black glass look** (`dev/NEXT.md`), which comes before step 3.
 3. **"I've watched this" for shows**, as a backup when tracking fails: whole show, up to a season, or latest episode. Trakt then puts new episodes in the calendar itself; don't add watched shows to the watchlist, as Trakt removes them again.
    - **Outage queue**, also used by +: save the change on the Pi first ("Saved, waiting for Trakt"), and retry while the app is in use.
    - Keep the time it was tapped. `episodes-watched` has no `watchedAt` today, so add one.

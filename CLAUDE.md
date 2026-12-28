@@ -181,6 +181,13 @@ $env:ORIGIN='http://localhost:5199'; $env:PORT='5199'; node --env-file=.env buil
 - With user-facing changes, update `CHANGELOG.md` and the README's **Upcoming** list (keep it short; the
   owner wants it kept current as features land or get planned).
 
+### Hand-offs ("next job")
+
+Jobs are planned with the owner in a separate chat and left on the branch `claude/next`, in
+`dev/NEXT.md`. When the owner says "next job", run `git fetch origin claude/next`, read that file from
+that branch and follow it. It's already approved, so build it without asking for a plan to be agreed.
+Merging still needs his OK.
+
 ### Session routine (one feature per session)
 
 - **Start:** when the owner names a new feature, first read `ROADMAP.md`, check `git status` and
