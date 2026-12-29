@@ -22,7 +22,7 @@
 	import PauseIcon from './PauseIcon.svelte';
 
 	/**
-	 * Now playing, full screen (TV guide look). One page to scroll since the
+	 * Now playing, full screen. One page to scroll since the
 	 * black glass look: the picture, the controls, the cast, then what it's
 	 * about. The summary is the series', never the episode's, so it can't spoil
 	 * what you're watching.
@@ -81,9 +81,10 @@
 		observer.observe(node);
 		return () => observer.disconnect();
 	}
+	// Text, not `p`: every 2 s poll makes a new `p`, which would ask again each time after a failure.
+	const episode = $derived(p ? `${p.season}|${p.episode}` : '');
 	$effect(() => {
-		void p?.episode;
-		void p?.season;
+		void episode;
 		// Untracked: a failed answer must not set this off again.
 		if (castSeen && info?.tmdbId) untrack(() => void loadGuests());
 	});

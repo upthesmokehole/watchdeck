@@ -1,5 +1,5 @@
 /**
- * The one-tap + (TV guide look): what's on your watchlist, for every poster.
+ * The one-tap +: what's on your watchlist, for every poster.
  *
  * The layout load sends the ids of what's on your watchlist and which shows
  * you follow (`marks`). A tap changes the button straight away and saves in

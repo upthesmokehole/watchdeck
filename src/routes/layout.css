@@ -70,7 +70,7 @@
 }
 
 /*
- * The "black glass" colours (see dev/design/black-glass). Components use these
+ * The "black glass" colours. Components use these
  * names, never hex values, so the whole look can be changed here. These are the
  * dark ones, the default; the light ones are below. Red means play, a date or
  * selected, nothing else.

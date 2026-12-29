@@ -11,7 +11,7 @@
 		children?: Snippet;
 	};
 
-	// On phones the main pages' names are in the header (TV guide look).
+	// On phones the main pages' names are in the header.
 	const inHeader = $derived(headerTitle(page.url.pathname) !== null);
 
 	let { title, subtitle, keepSubtitle = false, children }: Props = $props();

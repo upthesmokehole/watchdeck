@@ -3,7 +3,7 @@
 	import { isFollowing, isListed, toggleWatchlist } from '#lib/watchlist.svelte.ts';
 
 	/**
-	 * One-tap + (TV guide look): adds a title to your watchlist and turns into a
+	 * One-tap +: adds a title to your watchlist and turns into a
 	 * tick at once. A show you already follow has a tick you can't tap: adding it
 	 * would do nothing useful (Trakt takes watched shows off the watchlist again).
 	 * Hidden when the tracker couldn't say what's on the watchlist.

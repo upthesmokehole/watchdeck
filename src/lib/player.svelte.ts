@@ -1,5 +1,5 @@
 /**
- * What the Now playing bar and its full screen share (TV guide look; split out
+ * What the Now playing bar and its full screen share (split out
  * of the Phase 9 bar): the controls, and opening and closing the screens.
  */
 import { pushState } from '$app/navigation';
