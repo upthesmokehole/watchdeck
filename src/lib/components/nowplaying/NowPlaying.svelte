@@ -14,7 +14,7 @@
 	import Tracks from './Tracks.svelte';
 
 	/**
-	 * Now playing (Phase 9; full screen since the TV guide look): a bar above
+	 * Now playing (Phase 9; now full screen): a bar above
 	 * the tabs while Kodi plays something, opening to a screen with the picture
 	 * and the controls.
 	 */

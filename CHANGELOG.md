@@ -3,34 +3,40 @@
 How Watchdeck was built, phase by phase, newest first. This was the README's "Status" section
 until the project went public; the README now covers installing and using it.
 
-Unreleased, black glass look and fewer taps (29 December 2026):
+0.11.0, black glass look and fewer taps, by upthesmokehole (#22) (29 December 2026):
 
-- **New look:** near-black, with each page's own artwork blurred and nearly grey behind see-through panels. Red means play, a date or what's selected, and nothing else. Pictures are slightly dimmed so they're easier on the eyes at night. The typeface is DM Sans (bundled); the yellow, navy, pink and teal are gone.
+- **New look:** near-black, with each page's own artwork blurred and nearly grey behind see-through panels. Red means play, a date or what's selected, and nothing else. Pictures are slightly dimmed so they're easier on the eyes at night. The typeface is DM Sans (bundled).
 - **Light or dark:** More has a Light, Dark or Match phone switch, kept in a cookie on that phone. Dark is the default.
 - **Home:** five sections: Up next, Continue watching, Coming up (the next seven days as posters, tap one to see just that day), Your watchlist (what's out, each with a play button) and Trending. Pick for tonight, Start a film and This week are off for new accounts but still in Edit Home. If you've edited Home, it stays as you left it.
-- **Now playing:** one page to scroll: picture, controls, cast, summary. The separate Cast and info screen is gone, and the subtitles and audio buttons show what's on. The bar above the tabs has pause and stop. Stop and Next episode act straight away, with no "are you sure?"; the Remote's own buttons are unchanged.
+- **Now playing:** one page to scroll: picture, controls, cast, summary. The subtitles and audio buttons show what's on. The bar above the tabs has pause and stop; its Stop asks first, as it's right beside Pause. Stop and Next episode in the player act straight away; the Remote's own buttons are unchanged.
 - **More is a page:** light or dark, hide spoilers, links to Up Next, Watchlist and Settings, and what you watched lately.
 - **Calendar:** the month in posters with the list underneath. Tap a day to see only that day. The agenda and month views are now one page.
 - **Posters:** just the picture, the title, one tag at most and the +. The year, score and an actor's part are in the hold-down menu, which now also opens on iPhones; the ⋯ button is gone. A tapped poster grows into its page on browsers that support it.
 - **Back button** on film, show, episode, actor and list pages on phones.
-- **Remote:** back to its layout from before the TV guide look, in the new colours.
+- **Remote:** the same layout, in the new colours.
 - **Requests:** Home asks Trakt and MDBList for exactly what it did before. The first load asks TMDB for up to a few more pages for the Coming up pictures, kept for a day.
 
-Unreleased, cast and info while watching (28 December 2026):
+- **Fixes from review:**
+  - More, History and pages with a cast no longer stop with an error after a season is marked watched in one go, or when TMDB lists an actor twice (their parts are now shown together).
+  - Back goes to the previous page after a refresh, and to Home when there isn't one.
+  - A title taken off your watchlist leaves Home and the Watchlist page at once.
+  - Coming up leaves out a season you can already play, and Trending keeps its place when Home refreshes.
+  - The cast fills in when TMDB comes back, and guest stars that fail to load aren't asked for every 2 seconds.
+  - A slow, outdated answer can't replace newer library data.
+  - The trailer's YouTube link can be read in light mode.
 
-- **Cast and info:** a button in Now playing opens the series' (or film's) summary and cast, with this episode's guest stars at the end. The summary is never the episode's, so it can't spoil it.
+0.11.0, cast and info while watching (28 December 2026):
+
+- **Cast and info:** Now playing has the series' (or film's) summary and cast, with this episode's guest stars at the end. The summary is never the episode's, so it can't spoil it.
 - **Actors:** tap one to see what you've seen them in and what else they're in, with a + for your watchlist.
 - **Live only:** the server holds just the title on screen, in memory, and drops it when something else plays, playback stops or nobody has looked for five minutes. The cast isn't part of the 2-second poll. An actor is one TMDB call per tap, guest stars one per episode, and nothing is written to disk.
 - **When TMDB is down:** names and roles come from Kodi instead (not yet confirmed on a real Kodi). If Kodi sends no usable TMDB ID, the button is hidden.
 
-Unreleased, TV guide look and one-tap + (28 December 2026):
+0.11.0, one-tap + and full-screen Now playing (28 December 2026):
 
-- **New look:** yellow, navy, pink and teal, with the Barlow typefaces (bundled, so nothing loads from Google). The colours are theme variables in `layout.css`. The phone header names the page (Home shows the date) and the bottom tabs keep their six buttons and symbols: Home, Discover, Search, Calendar, Remote, More.
-- **Home:** the Up next card is a full-width block, followed by two new sections: "Coming up for you" (the next three dates for your shows and watchlist) and a trending list from your service. If you've edited Home it stays as you left it; add them from Edit Home's Built-in tab.
 - **One-tap +:** every poster has a + that adds it to your watchlist. It turns into a tick straight away, with Undo, and goes back to a + if the save fails. Shows you follow have a tick.
 - **Now playing:** a slim bar above the tabs opens a full-screen player with the picture, a bar to drag, −30 and +30, and subtitles and audio in a sheet. The phone's Back button closes it. One lost answer from Kodi no longer hides it.
 - **Trakt:** edits are sent at most once a second, which is Trakt's limit, so tapping + on several posters works. A full list gets its own message.
-- **Memory:** expired TMDB titles are freed from memory.
 - **Testing:** `dev/fake-services.mjs` stands in for Trakt, MDBList and TMDB.
 
 0.10.0, customisable Home (19 December 2026):
@@ -41,6 +47,7 @@ Unreleased, TV guide look and one-tap + (28 December 2026):
 - **Nothing changes until you edit it:** every account starts with Home exactly as it was. The layout is saved on the box for your account (next to your Discover layout, in `discover-layouts.json`), so it follows you to every phone.
 - **No extra MDBList requests for what you remove:** sections you take off Home no longer load at all. A chart shelf shares Discover's daily copy; a list shelf costs what it does on Discover.
 - If you remove the Up next card, its show leads the Continue watching row instead.
+- **Memory:** details of films and shows you've opened are now cleared from memory about an hour after they expire, so Watchdeck no longer uses more and more memory the longer it runs. Your library is still kept as a fallback for when MDBList or Trakt can't answer. Thanks to upthesmokehole (#20).
 
 0.9.7, MDBList usage and fewer requests (18 December 2026):
 

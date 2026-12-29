@@ -6,7 +6,6 @@
 	 * Phone navigation (Phase 10): a tab bar along the bottom, like most apps.
 	 * Hidden from the sm breakpoint up, where the header links are shown instead.
 	 * More is a page since the black glass look, so its links aren't behind a pop-up.
-	 * The owner chose to keep these six, with their symbols, in the TV guide look.
 	 */
 
 	type Icon = 'upnext' | 'discover' | 'search' | 'calendar' | 'remote' | 'more';

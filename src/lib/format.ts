@@ -7,7 +7,7 @@ export function compactNumber(n: number): string {
 	);
 }
 
-/** "S02E04" → "S2 E4", and a binge drop "S03E01–E08" → "S3 E1–8" (TV guide look). */
+/** "S02E04" → "S2 E4", and a binge drop "S03E01–E08" → "S3 E1–8". */
 export function plainCode(code: string): string {
 	const m = /^S(\d+)E(\d+)(?:–E(\d+))?$/.exec(code);
 	if (!m) return code;

@@ -110,9 +110,8 @@ All user data lives in MDBList; Watchdeck stores nothing of its own except:
   within `FRESH_DAYS` (21).
 - **UI:**
   - Colours and fonts are theme tokens in `layout.css` (`page`, `glass`, `ink`, `ink-soft`, `play`, `selected`…, light and dark): use
-    those, not Tailwind's palette. The look follows `dev/design`.
-  - Bottom `TabBar` on phones (Home, Discover, Search, Calendar, Remote, More, with icons: the owner's
-    choice over the words in `dev/design`); the Now playing bar
+    those, not Tailwind's palette.
+  - Bottom `TabBar` on phones (Home, Discover, Search, Calendar, Remote, More, with icons); the Now playing bar
     (`components/nowplaying/`) sits above it. Heights: `--tabs` and `--mini`.
   - Cast and info is live only: `server/now-info.ts` holds the title on screen per Kodi box, in
     memory. Don't cache its actor or guest star calls, and don't add cast to `/api/kodi/now`.

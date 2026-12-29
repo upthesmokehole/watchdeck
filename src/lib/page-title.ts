@@ -1,5 +1,5 @@
 /**
- * Page names for the phone header (TV guide look): main pages put their name
+ * Page names for the phone header: main pages put their name
  * there instead of repeating it below. Other pages (a film, a list) and the
  * remote keep their own heading, and Home starts with its picture.
  */
