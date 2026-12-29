@@ -75,10 +75,10 @@
 	}
 
 	const button =
-		'text-ink rounded-md px-3 py-1.5 text-sm font-medium ring-1 transition disabled:opacity-60';
+		'text-ink rounded-pic px-3 py-1.5 text-sm font-medium ring-1 transition disabled:opacity-60';
 	const tile =
-		'text-ink flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs font-medium ring-1 transition disabled:opacity-60';
-	const plain = 'bg-raised ring-line hover:bg-raised';
+		'flex min-h-14 flex-col items-center justify-center gap-1 rounded-pic px-1 py-2 text-xs font-medium ring-1 transition disabled:opacity-60';
+	const plain = 'bg-raised text-ink ring-line hover:bg-selected';
 </script>
 
 <!-- Equal-width tiles (Phase 12): icon over a short label, easy to hit on a phone. -->
@@ -96,19 +96,14 @@
 			type="button"
 			onclick={() => toggleWatchlist(title)}
 			aria-pressed={onWatchlist}
-			class="{tile} {onWatchlist ? '!bg-night !text-page ring-page' : plain}"
+			class="{tile} {onWatchlist ? 'bg-selected text-selected-ink ring-line' : plain}"
 		>
 			<span class="text-base leading-4" aria-hidden="true">{onWatchlist ? '✓' : '＋'}</span>
 			{onWatchlist ? 'On watchlist' : 'Watchlist'}
 		</button>
 
 		{#if title.type === 'movie'}
-			<button
-				type="button"
-				onclick={() => markWatched()}
-				disabled={busy}
-				class="{tile} {watched ? plain : 'bg-teal ring-ink'}"
-			>
+			<button type="button" onclick={() => markWatched()} disabled={busy} class="{tile} {plain}">
 				<span class="text-base leading-4" aria-hidden="true">{watched ? '＋' : '✓'}</span>
 				{watched ? 'Watched again' : 'Mark watched'}
 			</button>
@@ -145,7 +140,7 @@
 </div>
 
 {#if library.ok}
-	{#if isDropped && title.type === 'show'}<p class="mt-2 text-xs text-night-soft">
+	{#if isDropped && title.type === 'show'}<p class="mt-2 text-xs text-ink-soft">
 			You dropped this show.
 		</p>{/if}
 
@@ -155,13 +150,13 @@
 				type="date"
 				bind:value={date}
 				max={today}
-				class="rounded-md bg-panel px-2 py-1 text-ink ring-1 ring-line"
+				class="rounded-pic bg-panel px-2 py-1 text-ink ring-1 ring-line"
 			/>
 			<button
 				type="button"
 				onclick={() => markWatched(date)}
 				disabled={busy || !date}
-				class="{button} bg-teal ring-ink"
+				class="{button} bg-raised ring-line"
 			>
 				Save
 			</button>
@@ -185,12 +180,12 @@
 				Watched {playList.length === 1 ? 'once' : `${playList.length} times`} · last {friendlyDate(
 					playList[0].watchedAt
 				)}
-				<span class="text-night-soft">{showPlays ? '▴' : '▾'}</span>
+				<span class="text-ink-soft">{showPlays ? '▴' : '▾'}</span>
 			</button>
 			{#if showPlays}
 				<ul class="mt-1 space-y-1">
 					{#each playList as play (play.playId)}
-						<li class="flex items-center gap-3 text-xs text-night-soft">
+						<li class="flex items-center gap-3 text-xs text-ink-soft">
 							{new Date(play.watchedAt).toLocaleString('en-GB', {
 								dateStyle: 'medium',
 								timeStyle: 'short'
@@ -199,7 +194,7 @@
 								type="button"
 								onclick={() => removePlay(play)}
 								disabled={busy}
-								class="font-semibold text-pink"
+								class="font-semibold underline"
 							>
 								Remove
 							</button>
@@ -210,5 +205,5 @@
 		</div>
 	{/if}
 {:else}
-	<p class="mt-3 text-xs text-night-soft">Editing unavailable: {library.message}</p>
+	<p class="mt-3 text-xs text-ink-soft">Editing unavailable: {library.message}</p>
 {/if}

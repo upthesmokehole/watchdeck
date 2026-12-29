@@ -35,7 +35,7 @@
 		placeholder="Search films, TV and people…"
 		aria-label="Search films, TV and people"
 		autofocus={!data.query}
-		class="w-full rounded-md border border-line bg-panel px-3 py-2.5 text-base placeholder:text-ink-soft focus:border-ink focus:outline-none"
+		class="w-full rounded-pic border border-line bg-panel px-3 py-2.5 text-base placeholder:text-ink-soft focus:border-ink focus:outline-none"
 	/>
 </form>
 
@@ -46,14 +46,14 @@
 	</p>
 {:else}
 	<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-		<h1 class="text-4xl font-semibold">Results for “{data.query}”</h1>
-		<nav class="flex gap-1 rounded-md bg-panel p-1 text-sm">
+		<h1 class="text-[27px]">Results for “{data.query}”</h1>
+		<nav class="flex gap-1 rounded-pic bg-panel p-1 text-sm">
 			{#each tabs as tab (tab.kind)}
 				<!-- eslint-disable svelte/no-navigation-without-resolve -- path is resolve()d in tabHref; only the query string is added -->
 				<a
 					href={tabHref(tab.kind)}
 					class="rounded px-3 py-1 {data.kind === tab.kind
-						? 'bg-night text-white'
+						? 'bg-selected text-selected-ink'
 						: 'text-ink-soft hover:text-ink'}"
 				>
 					{tab.label}
@@ -64,23 +64,23 @@
 	</div>
 
 	{#if data.results && !data.results.ok}
-		<p class="rounded-md border border-ink bg-peach p-4 text-sm">
+		<p class="glass p-4 text-sm">
 			{data.results.message}
 		</p>
 	{:else if data.results && data.results.data.hits.length === 0 && data.results.data.people.length === 0}
 		<p class="py-12 text-center text-ink-soft">No matches found.</p>
 	{:else if data.results}
 		{#if data.results.data.people.length}
-			<section class="mb-8">
-				<h2 class="mb-3 text-[27px]">People</h2>
-				<div class="-mx-4 flex [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-2">
+			<section class="mb-3 glass px-3.5 py-4">
+				<h2 class="mb-3 text-xl">People</h2>
+				<div class="-mx-3.5 flex [scrollbar-width:none] gap-3 overflow-x-auto px-3.5">
 					{#each data.results.data.people as person (person.id)}
 						{@const photo = tmdbImage(person.profilePath, 'w185')}
 						<a
 							href={resolve('/person/[id]', { id: String(person.id) })}
-							class="flex w-64 shrink-0 items-center gap-3 rounded-lg bg-panel p-2 ring-1 ring-line transition hover:ring-ink"
+							class="flex w-64 shrink-0 items-center gap-3"
 						>
-							<div class="h-16 w-12 shrink-0 overflow-hidden rounded bg-raised">
+							<div class="h-16 w-12 shrink-0 overflow-hidden rounded-pic bg-raised">
 								{#if photo}
 									<img src={photo} alt="" loading="lazy" class="h-full w-full object-cover" />
 								{/if}

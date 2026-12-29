@@ -19,7 +19,7 @@
 		{ steps: 1, label: '+0.1', name: 'Subtitles 0.1 seconds later' },
 		{ steps: 5, label: '+0.5', name: 'Subtitles 0.5 seconds later' }
 	];
-	const step = 'h-11 rounded-md border-2 border-line text-base font-semibold';
+	const step = 'h-11 rounded-pic bg-raised text-base font-semibold ring-1 ring-line';
 </script>
 
 {#snippet row(label: string, on: boolean, choose: () => void, detail?: string)}
@@ -29,17 +29,17 @@
 			onclick={choose}
 			disabled={player.busy}
 			aria-pressed={on}
-			class="flex min-h-[52px] w-full items-center gap-3 border-t-2 border-line py-1.5 text-left"
+			class="flex min-h-[52px] w-full items-center gap-3 border-t border-line py-1.5 text-left"
 		>
 			<span class="min-w-0 flex-1">
-				<span class="block text-[17px] {on ? 'font-bold' : ''}">{label}</span>
+				<span class="block text-[17px] {on ? 'font-semibold text-selected-ink' : ''}">{label}</span>
 				{#if detail}<span class="block truncate text-sm">{detail}</span>{/if}
 			</span>
 			{#if on}
 				<svg
 					viewBox="0 0 24 24"
 					aria-hidden="true"
-					class="h-6 w-6 shrink-0 fill-none stroke-current stroke-[2.8]"
+					class="h-6 w-6 shrink-0 fill-none stroke-current stroke-[2.4] text-selected-ink"
 					stroke-linecap="round"
 					stroke-linejoin="round"
 				>
@@ -52,11 +52,11 @@
 
 {#if p}
 	<div
-		class="absolute inset-x-0 bottom-0 max-h-[80%] overflow-y-auto overscroll-contain bg-page px-[18px] pt-3.5 pb-[calc(16px+env(safe-area-inset-bottom))] text-ink"
+		class="absolute inset-x-0 bottom-0 max-h-[80%] overflow-y-auto overscroll-contain rounded-t-[20px] bg-panel px-[18px] pt-3.5 pb-[calc(16px+env(safe-area-inset-bottom))] text-ink"
 	>
 		<div class="mb-1.5 flex items-center justify-between">
-			<h2 class="text-[27px]">{kind === 'audio' ? 'Audio' : 'Subtitles'}</h2>
-			<button type="button" onclick={closeScreen} class="-mr-3 h-11 px-3 text-base font-bold">
+			<h2 class="text-xl">{kind === 'audio' ? 'Audio' : 'Subtitles'}</h2>
+			<button type="button" onclick={closeScreen} class="-mr-3 h-11 px-3 text-base font-semibold">
 				Done
 			</button>
 		</div>
@@ -84,9 +84,9 @@
 			{/if}
 		</ul>
 		{#if kind === 'subtitles' && p.subtitle !== null}
-			<div class="border-t-2 border-line pt-2.5">
+			<div class="border-t border-line pt-2.5">
 				<div class="flex h-9 items-center justify-between">
-					<span class="text-[17px] font-bold" aria-live="polite">Timing: {delay}</span>
+					<span class="text-[17px] font-semibold" aria-live="polite">Timing: {delay}</span>
 					{#if player.delaySteps}
 						<button
 							type="button"

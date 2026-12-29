@@ -1,7 +1,8 @@
 <script lang="ts">
 	import './layout.css';
+	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { beforeNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto, onNavigate } from '$app/navigation';
 	import { navigating, page, updated } from '$app/state';
 	import PageSkeleton from '#lib/components/PageSkeleton.svelte';
 	import PullToRefresh from '#lib/components/PullToRefresh.svelte';
@@ -11,6 +12,7 @@
 	import KodiSetupSheet from '#lib/components/KodiSetupSheet.svelte';
 	import TabBar from '#lib/components/TabBar.svelte';
 	import { np } from '#lib/nowplaying.svelte.ts';
+	import { canGrow, grown } from '#lib/grow.ts';
 	import { headerTitle } from '#lib/page-title.ts';
 	import { hideToast, toast } from '#lib/toast.svelte.ts';
 	import type { LayoutProps } from './$types';
@@ -36,7 +38,16 @@
 	let verySlow = $state(false);
 	$effect(() => {
 		if (!navigating.to) return;
-		const timer = setTimeout(() => (slow = true), 250);
+		const path = navigating.to.url.pathname;
+		const timer = setTimeout(() => {
+			// A tapped poster grows into the placeholders too, so a slow page still answers at once.
+			if (!canGrow(path)) slow = true;
+			else
+				document.startViewTransition(() => {
+					slow = true;
+					return tick();
+				});
+		}, 250);
 		const longTimer = setTimeout(() => (verySlow = true), 4000);
 		return () => {
 			clearTimeout(timer);
@@ -46,24 +57,24 @@
 		};
 	});
 
-	// Keep the search box filled in while on the results page.
-	/**
-	 * Phones: slide the header away while scrolling down, back on any scroll up
-	 * (Phase 12). Small jitters (< 8 px) are ignored; near the top it always shows.
-	 */
-	let headerHidden = $state(false);
-	let lastY = 0;
-	function onScroll() {
-		const y = window.scrollY;
-		if (y < 60) headerHidden = false;
-		else if (Math.abs(y - lastY) < 8) return;
-		else headerHidden = y > lastY;
-		lastY = y;
-	}
-	$effect(() => {
-		void page.url.pathname;
-		headerHidden = false; // always show it on a new page
+	/** A tapped poster grows into its page (black glass look). Everything else just changes. */
+	onNavigate((navigation) => {
+		if (!navigation.to || !canGrow(navigation.to.url.pathname)) return;
+		return new Promise((ready) => {
+			document.startViewTransition(async () => {
+				ready();
+				await navigation.complete;
+				grown();
+			});
+		});
 	});
+
+	/** Pages without a tab have a Back button on phones: an app from the home screen may have no other. */
+	let cameFromHere = $state(false);
+	afterNavigate(({ from }) => {
+		if (from) cameFromHere = true;
+	});
+	const goBack = () => (cameFromHere ? history.back() : void goto(resolve('/')));
 
 	/**
 	 * Pages that must fit the phone screen exactly, with no scrolling (the
@@ -73,7 +84,10 @@
 
 	/** Phones: the page's name in the header, or null for pages with their own heading. */
 	const phoneTitle = $derived(data.user ? headerTitle(page.url.pathname) : null);
+	const onHome = $derived(page.url.pathname === '/');
+	const backButton = $derived(!!data.user && !phoneTitle && !onHome && !fitScreen);
 
+	// Keep the search box filled in while on the results page.
 	const currentQuery = $derived(page.url.searchParams.get('q') ?? '');
 
 	const nav = [
@@ -83,11 +97,10 @@
 		{ href: resolve('/history'), label: 'History' },
 		{ href: resolve('/discover'), label: 'Discover' },
 		{ href: resolve('/remote'), label: 'Remote' },
-		{ href: resolve('/settings'), label: 'Settings' }
+		{ href: resolve('/settings'), label: 'Settings' },
+		{ href: resolve('/more'), label: 'More' }
 	];
 </script>
-
-<svelte:window onscroll={onScroll} />
 
 <svelte:head>
 	<link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -95,7 +108,7 @@
 
 {#if navigating.to}
 	<div class="fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden" aria-hidden="true">
-		<div class="h-full w-1/3 animate-[loading_1s_ease-in-out_infinite] bg-pink"></div>
+		<div class="h-full w-1/3 animate-[loading_1s_ease-in-out_infinite] bg-accent"></div>
 	</div>
 {/if}
 
@@ -106,25 +119,36 @@
 		? 'max-sm:h-dvh max-sm:min-h-0 max-sm:overflow-hidden'
 		: ''}"
 >
-	<header
-		class="sticky top-0 z-10 bg-page transition-transform duration-200 sm:translate-y-0 {headerHidden
-			? '-translate-y-full'
-			: ''}"
-	>
-		<nav class="mx-auto flex max-w-6xl items-center gap-x-6 px-[18px] py-3 max-sm:h-[74px] sm:px-4">
+	<!-- Home starts with its picture, so phones have no header there. -->
+	<header class="z-10 sm:sticky sm:top-0 sm:bg-page {onHome && data.user ? 'max-sm:hidden' : ''}">
+		<nav
+			class="mx-auto flex max-w-6xl items-center gap-x-6 px-[18px] sm:px-4 sm:py-3 {fitScreen
+				? 'max-sm:py-3'
+				: 'max-sm:h-[60px]'} {backButton ? 'max-sm:mt-2 max-sm:mb-1.5 max-sm:h-[46px]' : ''}"
+		>
 			{#if phoneTitle}
-				<!-- 40px, or less when a long date ("Wednesday 23 September") needs it to
-				     fit: a letter is a little under half as wide as it is tall. -->
-				<h1
-					class="min-w-0 flex-1 truncate leading-tight font-bold sm:hidden"
-					style:font-size={`min(40px, calc((100vw - 36px) / ${(phoneTitle.length * 0.46).toFixed(2)}))`}
+				<h1 class="min-w-0 flex-1 truncate text-[27px] sm:hidden">{phoneTitle}</h1>
+			{:else if backButton}
+				<button
+					type="button"
+					onclick={goBack}
+					aria-label="Back"
+					class="-ml-0.5 flex h-[46px] w-[46px] items-center justify-center rounded-pic bg-on-art sm:hidden"
 				>
-					{phoneTitle}
-				</h1>
+					<svg
+						viewBox="0 0 24 24"
+						aria-hidden="true"
+						class="h-6 w-6 fill-none stroke-current stroke-2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M15 5l-7 7 7 7" />
+					</svg>
+				</button>
 			{/if}
 			<a
 				href={resolve('/')}
-				class="font-display text-[34px] leading-none font-bold max-sm:flex-1 {phoneTitle
+				class="text-lg font-semibold max-sm:flex-1 {phoneTitle || backButton
 					? 'max-sm:hidden'
 					: ''}"
 			>
@@ -138,7 +162,7 @@
 						value={currentQuery}
 						placeholder="Search films and TV…"
 						aria-label="Search films and TV"
-						class="w-full max-w-md rounded-md border border-line bg-panel px-3 py-1.5 text-sm placeholder:text-ink-soft focus:border-ink focus:outline-none"
+						class="w-full max-w-md rounded-pic border border-line bg-panel px-3 py-1.5 text-sm placeholder:text-ink-soft focus:border-ink focus:outline-none"
 					/>
 				</form>
 				<div class="hidden gap-4 text-sm whitespace-nowrap sm:flex">
@@ -146,7 +170,7 @@
 						<a
 							href={link.href}
 							class={page.url.pathname.startsWith(link.href)
-								? 'font-bold text-ink underline decoration-2 underline-offset-4'
+								? 'font-semibold text-selected-ink'
 								: 'text-ink-soft hover:text-ink'}
 						>
 							{link.label}
@@ -158,20 +182,17 @@
 	</header>
 
 	<main
-		class="mx-auto w-full max-w-6xl flex-1 px-4 pb-8 sm:pt-8 {fitScreen
-			? 'max-sm:flex max-sm:min-h-0 max-sm:flex-col max-sm:pb-[var(--bars)]'
-			: ''}"
+		class="mx-auto w-full max-w-6xl flex-1 pb-6 sm:px-4 sm:pt-8 {fitScreen
+			? 'px-4 max-sm:flex max-sm:min-h-0 max-sm:flex-col max-sm:pt-4 max-sm:pb-[var(--bars)]'
+			: 'px-3'}"
 		style:--bars={`calc(var(--tabs) + ${np.playing || np.pending ? 'var(--mini) + ' : ''}10px)`}
 	>
 		{#if slow && navigating.to}
 			{#if verySlow}
-				<p
-					class="mb-6 flex items-center gap-2 rounded-lg bg-panel px-3 py-2 text-sm text-ink ring-1 ring-line"
-					role="status"
-				>
+				<p class="mb-3 flex items-center gap-2 glass px-3 py-2 text-sm" role="status">
 					<svg
 						viewBox="0 0 24 24"
-						class="h-4 w-4 shrink-0 animate-spin text-danger"
+						class="h-4 w-4 shrink-0 animate-spin text-ink-soft"
 						fill="none"
 						aria-hidden="true"
 					>
@@ -231,13 +252,23 @@
 {#if toast.message}
 	<div
 		role="status"
-		class="fixed inset-x-3 z-[60] mx-auto flex min-h-12 max-w-md items-center gap-3 rounded-md px-4 py-1 font-semibold shadow-lg {np.playing ||
+		class="fixed inset-x-3 z-[60] mx-auto flex min-h-12 max-w-md items-center gap-3 rounded-[14px] bg-raised px-4 py-1 font-medium text-ink shadow-lg ring-1 ring-line {np.playing ||
 		np.pending
 			? 'bottom-[calc(var(--tabs)+var(--mini)+10px)] sm:bottom-24'
-			: 'bottom-[calc(var(--tabs)+10px)] sm:bottom-4'} {toast.error
-			? 'bg-peach text-ink ring-2 ring-line'
-			: 'bg-night text-white ring-2 ring-white'}"
+			: 'bottom-[calc(var(--tabs)+10px)] sm:bottom-4'}"
 	>
+		{#if toast.error}
+			<!-- Red alone no longer says "error": it's also the colour of play and dates. -->
+			<svg
+				viewBox="0 0 24 24"
+				aria-hidden="true"
+				class="h-6 w-6 shrink-0 fill-none stroke-current stroke-2 text-danger"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path d="M12 3 2 21h20L12 3ZM12 10v4M12 17.5v.01" />
+			</svg>
+		{/if}
 		<span class="min-w-0 flex-1 py-2 text-[15px] leading-snug">{toast.message}</span>
 		{#if toast.action}
 			{@const action = toast.action}
@@ -249,7 +280,7 @@
 					hideToast();
 					run();
 				}}
-				class="-mr-2 h-11 shrink-0 px-3 text-base font-bold text-page"
+				class="-mr-2 h-11 shrink-0 px-3 text-base font-semibold text-selected-ink"
 			>
 				{action.label}
 			</button>

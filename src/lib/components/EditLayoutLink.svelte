@@ -11,7 +11,7 @@
 	const href = $derived(page === 'home' ? resolve('/home/edit') : resolve('/discover/edit'));
 </script>
 
-<div class="mb-4 flex justify-center">
+<div class="mt-5 mb-4 flex justify-center">
 	<a
 		{href}
 		class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-ink ring-1 ring-line hover:text-ink hover:ring-line"

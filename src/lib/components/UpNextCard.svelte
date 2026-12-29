@@ -51,10 +51,10 @@
 </script>
 
 <div class="relative transition {done ? 'opacity-50' : ''}">
-	<div class="flex h-full gap-3 rounded-lg bg-panel p-3 ring-1 ring-line transition hover:ring-ink">
+	<div class="flex h-full gap-3 glass p-3 transition hover:ring-ink">
 		<div class="relative w-20 shrink-0">
 			<a href={showHref} class="block">
-				<div class="aspect-[2/3] overflow-hidden rounded bg-raised">
+				<div class="aspect-[2/3] overflow-hidden rounded-pic bg-raised">
 					{#if poster}<img
 							src={poster}
 							alt=""
@@ -64,7 +64,7 @@
 				</div>
 			</a>
 			<!-- Play on the poster (0.9.5): one tap, no long-press. Outside the link,
-			     as a button inside <a> isn't valid HTML. -->
+			 as a button inside <a> isn't valid HTML. -->
 			{#if item.season !== null && item.episode !== null}
 				<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
 					<PlayButton
@@ -87,18 +87,18 @@
 				{item.episodeTitle ?? ''}
 			</a>
 			<p class="mt-0.5 text-xs text-ink-soft">
-				{#if fresh}<span class="mr-1 rounded bg-teal px-1 font-semibold text-ink">
+				{#if fresh}<span class="mr-1 font-semibold text-accent">
 						{SHOW_STATE_LABEL[fresh]}
 					</span>{:else if item.isNew}<span
-						class="mr-1 rounded bg-night px-1 font-semibold text-white"
+						class="mr-1 rounded bg-raised px-1 font-semibold text-ink ring-1 ring-line hover:bg-selected"
 					>
 						NEW
 					</span>{/if}
 				{item.airDate ? `Aired ${friendlyDate(item.airDate)}` : ''}
 			</p>
 			<div class="mt-auto pt-2">
-				<div class="h-1.5 overflow-hidden rounded bg-raised">
-					<div class="h-full bg-pink" style="width: {percent}%"></div>
+				<div class="h-1.5 overflow-hidden rounded-pic bg-raised">
+					<div class="h-full bg-accent" style="width: {percent}%"></div>
 				</div>
 				<div class="mt-1 flex items-center justify-between gap-2">
 					<span class="text-xs text-ink-soft">
@@ -124,8 +124,8 @@
 			aria-label="Mark {item.code} watched"
 			title="Mark {item.code} watched"
 			class="absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-raised text-base ring-1 transition {done
-				? 'bg-teal ring-ink'
-				: 'ring-line hover:bg-teal/80 hover:ring-ink'} {saving ? 'animate-pulse' : ''}"
+				? 'bg-selected text-selected-ink ring-line'
+				: 'ring-line hover:bg-selected'} {saving ? 'animate-pulse' : ''}"
 		>
 			✓
 		</button>

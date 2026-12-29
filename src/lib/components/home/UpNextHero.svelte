@@ -2,21 +2,19 @@
 	import { resolve } from '$app/paths';
 	import { plainCode } from '#lib/format.ts';
 	import { freshness, friendlyDate, type UpNextItem } from '#lib/library.ts';
-	import { tmdbImage } from '#lib/tmdb-image.ts';
 	import PlayButton from '../PlayButton.svelte';
 
 	/**
 	 * Home's big "Up next" card (Home redesign, 0.8.0): the one thing most
 	 * likely to be watched tonight, on the episode's still (or the show's
 	 * backdrop), with a large Play button. The artwork arrives a moment after
-	 * the page, so the card is drawn first on a plain background.
-	 * TV guide look: a full-width navy block, picture on the left.
+	 * the page, so its space is kept.
+	 * Black glass look: the picture fades into the page, with a panel over its foot.
 	 */
-	type Props = { item: UpNextItem; image: string | null };
-	let { item, image }: Props = $props();
+	type Props = { item: UpNextItem; src: string | null };
+	let { item, src }: Props = $props();
 
 	const fresh = $derived(freshness(item));
-	const src = $derived(tmdbImage(image, 'w780'));
 	/** "New yesterday" for something that aired since you caught up, else how far you are. */
 	const status = $derived.by(() => {
 		if (fresh && item.airDate) {
@@ -38,39 +36,34 @@
 	);
 </script>
 
-<div class="-mx-4 flex min-h-40 bg-night text-white sm:overflow-hidden sm:rounded-lg">
-	<a href={showHref} tabindex="-1" aria-hidden="true" class="relative w-[138px] shrink-0 sm:w-72">
-		{#if src}
-			<img {src} alt="" class="absolute inset-0 h-full w-full object-cover" />
-		{:else}
-			<span class="absolute inset-0 bg-night-track"></span>
-		{/if}
-	</a>
-	<div class="flex min-w-0 flex-1 flex-col justify-between gap-3 px-4 py-3.5">
-		<div>
-			<h2 class="text-[32px] leading-none">
-				<a href={showHref} class="line-clamp-2">{item.title}</a>
-			</h2>
-			<p class="mt-1.5 text-[15px] leading-[1.35]">
-				<a href={episodeHref} class="line-clamp-1">
-					{[plainCode(item.code), item.episodeTitle].filter(Boolean).join(', ')}
-				</a>
-				{status}
-			</p>
-		</div>
-		{#if item.season !== null && item.episode !== null}
-			<div>
-				<PlayButton
-					target={{
-						type: 'episode',
-						tmdbId: item.tmdbId,
-						season: item.season,
-						episode: item.episode
-					}}
-					label="Play"
-					what="{item.title} {item.code}"
-				/>
-			</div>
-		{/if}
+<a
+	href={showHref}
+	tabindex="-1"
+	aria-hidden="true"
+	class="-mx-3 block h-[330px] bg-raised fade-down sm:mx-0 sm:h-[400px] sm:overflow-hidden sm:rounded-panel"
+>
+	{#if src}<img {src} alt="" class="h-full w-full object-cover" />{/if}
+</a>
+<div class="relative -mt-[34px] flex items-center gap-3 glass px-4 py-[15px]">
+	<div class="min-w-0 flex-1">
+		<h2 class="text-[23px]"><a href={showHref} class="line-clamp-2">{item.title}</a></h2>
+		<p class="mt-1 text-base text-ink-soft">
+			<a href={episodeHref} class="line-clamp-1">
+				{[plainCode(item.code), item.episodeTitle].filter(Boolean).join(', ')}
+			</a>
+		</p>
+		<p class="mt-0.5 text-[15px] {fresh ? 'text-accent' : 'text-ink-soft'}">{status}</p>
 	</div>
+	{#if item.season !== null && item.episode !== null}
+		<PlayButton
+			target={{
+				type: 'episode',
+				tmdbId: item.tmdbId,
+				season: item.season,
+				episode: item.episode
+			}}
+			variant="large"
+			what="{item.title} {item.code}"
+		/>
+	{/if}
 </div>

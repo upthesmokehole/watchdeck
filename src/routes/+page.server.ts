@@ -12,6 +12,8 @@ import type { HomeSection } from '#lib/shelves.ts';
 import type { PageServerLoad } from './$types';
 
 type Result<T> = { ok: true; data: T } | { ok: false; message: string };
+/** Dates whose wide artwork Home asks TMDB for; the rest use the poster, cropped. */
+const WIDE_COUNT = 12;
 const skipped = { ok: false, message: 'Not on Home.' } as const;
 
 export const load: PageServerLoad = async ({ cookies }) => {
@@ -39,19 +41,21 @@ export const load: PageServerLoad = async ({ cookies }) => {
 	const shows = upNext.ok ? homeOrder(upNext.data).slice(0, shown) : [];
 	const hasShelves = layout.shelves.some((s) => s.source.kind !== 'home');
 	const weekEnd = addDays(today, 6);
+	const week = calendar.ok
+		? { ok: true as const, data: calendar.data.filter((e) => e.date <= weekEnd) }
+		: calendar;
+	const nextDates = calendar.ok
+		? {
+				ok: true as const,
+				data: comingUpRows(calendar.data, upNext.ok ? upNext.data : [], today)
+			}
+		: calendar;
 	return {
 		today,
 		layout: layout.shelves,
 		upNext,
-		week: calendar.ok
-			? { ok: true as const, data: calendar.data.filter((e) => e.date <= weekEnd) }
-			: calendar,
-		comingUp: calendar.ok
-			? {
-					ok: true as const,
-					data: comingUpRows(calendar.data, upNext.ok ? upNext.data : [], today)
-				}
-			: calendar,
+		week,
+		comingUp: nextDates,
 		// The trending chart is Discover's (one copy a day), streamed in like the extras.
 		trending: section('trending')
 			? check(async () => trendingRows(await getTrending()))
@@ -62,7 +66,13 @@ export const load: PageServerLoad = async ({ cookies }) => {
 		extras: getHomeExtras(shows, today, readHideSpoilers(cookies), {
 			upNext: !!upNextCard,
 			films: films?.limit ?? 0,
-			tonight: !!section('tonight')
+			tonight: !!section('tonight'),
+			toWatch: !!section('watchlist'),
+			// Any day's list can be opened, so the week's titles too (a few at most).
+			comingUp:
+				comingUp && nextDates.ok && week.ok
+					? [...nextDates.data, ...week.data].slice(0, WIDE_COUNT)
+					: []
 		}).catch(() => null),
 		// Shelves added from Discover (0.10.0) stream in the same way.
 		shelves: hasShelves ? loadShelfViews(layout.shelves).catch(() => null) : Promise.resolve(null)

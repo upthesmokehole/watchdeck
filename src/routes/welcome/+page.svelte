@@ -63,7 +63,7 @@
 </svelte:head>
 
 <section class="mx-auto max-w-md py-8 text-center">
-	<h1 class="text-3xl font-bold">Watch<span class="text-danger">deck</span></h1>
+	<h1 class="text-3xl">Watchdeck</h1>
 	<p class="mt-3 text-ink-soft">
 		Your films and shows in one place: up next, calendar, watchlist, history and recommendations,
 		from your own <a href="https://trakt.tv" class="underline hover:text-ink">Trakt</a> or
@@ -71,13 +71,13 @@
 	</p>
 
 	{#if !data.ready}
-		<p class="mt-6 rounded-md border border-line bg-peach px-3 py-2 text-sm text-ink">
+		<p class="mt-6 rounded-pic border border-line bg-raised px-3 py-2 text-sm text-ink">
 			This server isn’t set up for sign-in yet: <code>SESSION_SECRET</code> is missing from
 			<code>.env</code>.
 		</p>
 	{:else}
 		<div class="mt-8 space-y-4">
-			<div class="space-y-3 rounded-lg border border-line bg-panel p-4 text-left">
+			<div class="space-y-3 glass p-4 text-left">
 				{#if traktCode}
 					<!-- eslint-disable svelte/no-navigation-without-resolve -- external Trakt link -->
 					<p class="text-sm">
@@ -86,20 +86,20 @@
 							href={traktCode.verificationUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="font-medium break-all text-danger underline"
+							class="font-medium break-all underline"
 						>
 							{traktCode.verificationUrl}
 						</a>
 						on any phone or computer and enter this code:
 					</p>
-					<p class="text-center font-mono text-3xl font-bold tracking-[0.2em] select-all">
+					<p class="text-center font-mono text-3xl font-semibold tracking-[0.2em] select-all">
 						{traktCode.userCode}
 					</p>
 					<a
 						href={traktCode.verificationUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="block w-full rounded-md bg-pink px-4 py-2 text-center text-sm font-semibold text-ink hover:bg-pink/85"
+						class="block w-full rounded-pic bg-raised px-4 py-2 text-center text-sm font-semibold text-ink ring-1 ring-line hover:bg-selected"
 					>
 						Open Trakt
 					</a>
@@ -112,7 +112,7 @@
 							{#if traktDone}
 								<svg
 									viewBox="0 0 24 24"
-									class="mt-0.5 h-4 w-4 shrink-0 animate-spin text-danger"
+									class="mt-0.5 h-4 w-4 shrink-0 animate-spin text-ink-soft"
 									fill="none"
 									aria-hidden="true"
 								>
@@ -155,9 +155,9 @@
 					{/if}
 					<button
 						disabled={traktBusy}
-						class="w-full rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-60 {traktCode
+						class="w-full rounded-pic px-4 py-2 text-sm font-semibold disabled:opacity-60 {traktCode
 							? 'border border-line text-ink hover:bg-raised'
-							: 'bg-pink text-ink hover:bg-pink/85'}"
+							: 'bg-raised text-ink ring-1 ring-line hover:bg-selected'}"
 					>
 						{traktBusy ? 'Asking Trakt…' : traktCode ? 'Get a new code' : 'Sign in with Trakt'}
 					</button>
@@ -171,7 +171,7 @@
 							name="clientId"
 							autocomplete="off"
 							spellcheck="false"
-							class="mt-1 w-full rounded-md border border-line bg-page px-3 py-2 font-mono text-xs focus:border-ink focus:outline-none"
+							class="mt-1 w-full rounded-pic border border-line bg-page px-3 py-2 font-mono text-xs focus:border-ink focus:outline-none"
 						/>
 					</details>
 					<p class="text-xs text-ink-soft">
@@ -193,7 +193,7 @@
 						busy = false;
 					};
 				}}
-				class="space-y-2 rounded-lg border border-line bg-panel p-4 text-left"
+				class="space-y-2 glass p-4 text-left"
 			>
 				<label for="key" class="block text-sm font-medium">Your MDBList API key</label>
 				<input
@@ -202,7 +202,7 @@
 					type="password"
 					autocomplete="off"
 					required
-					class="w-full rounded-md border border-line bg-page px-3 py-2 text-sm focus:border-ink focus:outline-none"
+					class="w-full rounded-pic border border-line bg-page px-3 py-2 text-sm focus:border-ink focus:outline-none"
 				/>
 				<input type="hidden" name="to" value={data.to} />
 				<p class="text-xs text-ink-soft">
@@ -214,7 +214,7 @@
 				{/if}
 				<button
 					disabled={busy}
-					class="w-full rounded-md bg-night px-4 py-2 text-sm font-semibold text-white hover:bg-night/90 disabled:opacity-60"
+					class="w-full rounded-pic bg-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line hover:bg-selected disabled:opacity-60"
 				>
 					{busy ? 'Checking…' : 'Sign in with key'}
 				</button>

@@ -22,14 +22,14 @@
 	in Settings (pull-to-reload phase), so there's no Refresh link here.
 -->
 <div
-	class="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-6 {inHeader &&
+	class="mb-4 flex flex-wrap items-end justify-between gap-3 px-1.5 sm:mb-6 {inHeader &&
 	!children &&
 	!keepSubtitle
 		? 'max-sm:hidden'
 		: ''}"
 >
 	<div>
-		<h1 class="text-4xl {inHeader ? 'max-sm:hidden' : ''}">{title}</h1>
+		<h1 class="text-[27px] {inHeader ? 'max-sm:hidden' : ''}">{title}</h1>
 		{#if subtitle}<p class="mt-1 text-sm text-ink-soft {keepSubtitle ? '' : 'hidden sm:block'}">
 				{subtitle}
 			</p>{/if}

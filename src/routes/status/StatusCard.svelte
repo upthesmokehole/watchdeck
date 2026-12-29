@@ -19,15 +19,15 @@
 	};
 </script>
 
-<section class="rounded-lg border border-line bg-panel p-5">
+<section class="glass p-5">
 	<header class="mb-4 flex items-center justify-between">
-		<h2 class="text-[27px] font-semibold">{title}</h2>
+		<h2 class="text-xl">{title}</h2>
 		{#if result.ok}
-			<span class="rounded-full bg-teal px-2.5 py-0.5 text-xs font-medium text-ink">
+			<span class="rounded-full bg-raised px-2.5 py-0.5 text-xs font-medium text-ink">
 				Connected
 			</span>
 		{:else}
-			<span class="rounded-full bg-pink px-2.5 py-0.5 text-xs font-medium text-danger">
+			<span class="rounded-full bg-raised px-2.5 py-0.5 text-xs font-medium text-danger">
 				{result.kind === 'missing_key' ? 'Not configured' : 'Error'}
 			</span>
 		{/if}

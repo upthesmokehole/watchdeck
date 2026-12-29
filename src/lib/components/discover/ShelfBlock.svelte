@@ -13,9 +13,8 @@
 		s: ShelfView;
 		watched: Set<string>;
 		watchlist: Set<string>;
-		tone?: 'pink' | 'teal' | null;
 	};
-	let { s, watched, watchlist, tone = null }: Props = $props();
+	let { s, watched, watchlist }: Props = $props();
 
 	$effect(() => loadSwitches());
 
@@ -49,13 +48,13 @@
 
 {#snippet kindToggle()}
 	{#if s.media === 'both'}
-		<div class="flex shrink-0 gap-1 rounded-md bg-panel p-1 text-xs">
+		<div class="flex shrink-0 gap-1 rounded-pic bg-raised p-1 text-sm">
 			{#each [['shows', 'Shows'], ['movies', 'Films']] as const as [value, label] (value)}
 				<button
 					type="button"
 					onclick={() => setSwitch(s.id, { kind: value })}
-					class="rounded px-2 py-0.5 {kind === value
-						? 'bg-night text-white'
+					class="rounded-lg px-2.5 py-1 {kind === value
+						? 'bg-selected text-selected-ink'
 						: 'text-ink-soft hover:text-ink'}"
 				>
 					{label}
@@ -66,19 +65,12 @@
 {/snippet}
 
 {#if s.error}
-	<section class="mb-8">
-		<h2 class="truncate text-[27px] font-semibold">{s.title}</h2>
+	<section class="mb-3 glass px-3.5 py-4">
+		<h2 class="truncate text-xl">{s.title}</h2>
 		<p class="text-xs text-danger">Couldn't load this shelf: {s.error}</p>
 	</section>
 {:else if s.kind === 'items'}
-	<Shelf
-		title={s.title}
-		subtitle={s.subtitle}
-		items={shown(s.items)}
-		ranked={s.ranked}
-		{watched}
-		{tone}
-	/>
+	<Shelf title={s.title} subtitle={s.subtitle} items={shown(s.items)} ranked={s.ranked} {watched} />
 {:else if s.kind === 'pair'}
 	<Shelf
 		title={s.title}
@@ -86,7 +78,6 @@
 		items={shown(kind === 'movies' ? s.movies : s.shows)}
 		ranked={s.ranked}
 		{watched}
-		{tone}
 	>
 		{#snippet actions()}
 			{@render kindToggle()}
@@ -103,20 +94,21 @@
 		items={shown(kind === 'movies' ? chart.movies : chart.shows)}
 		ranked
 		{watched}
-		{tone}
 	>
 		{#snippet actions()}
 			{@render kindToggle()}
 		{/snippet}
 		{#snippet controls()}
-			<div class="-mx-4 mb-3 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 text-sm">
+			<div
+				class="-mx-3.5 mb-3 flex [scrollbar-width:none] gap-2 overflow-x-auto px-3.5 py-0.5 text-sm"
+			>
 				{#each charts as c (c.code)}
 					<button
 						type="button"
 						onclick={() => setSwitch(s.id, { service: c.code })}
 						class="shrink-0 rounded-full px-3 py-1 ring-1 {c.code === chart.code
-							? 'bg-night text-white ring-line'
-							: 'text-ink ring-line hover:text-ink hover:ring-line'}"
+							? 'bg-selected text-selected-ink ring-line'
+							: 'ring-line hover:bg-raised'}"
 					>
 						{c.name}
 					</button>

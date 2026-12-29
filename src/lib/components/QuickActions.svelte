@@ -111,7 +111,7 @@
 			: null
 	);
 	const row =
-		'flex w-full items-center gap-3 px-5 py-3.5 text-left text-[15px] hover:bg-raised active:bg-raised disabled:opacity-50';
+		'flex w-full items-center gap-3 min-h-[54px] px-5 py-3 text-left text-base hover:bg-raised active:bg-raised disabled:opacity-50';
 </script>
 
 <svelte:window onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && close()} />
@@ -121,13 +121,13 @@
 		type="button"
 		aria-label="Close menu"
 		onclick={close}
-		class="fixed inset-0 z-[55] bg-night/60"
+		class="fixed inset-0 z-[55] bg-black/60"
 	></button>
 	<div
 		role="dialog"
 		aria-modal="true"
 		aria-label="{item.title} actions"
-		class="fixed inset-x-0 bottom-0 z-[56] rounded-t-2xl bg-panel pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-2xl ring-1 ring-line sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-96 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:pb-2"
+		class="fixed inset-x-0 bottom-0 z-[56] rounded-t-[20px] bg-panel pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-2xl ring-1 ring-line sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-96 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:pb-2"
 	>
 		<div class="mx-auto mt-2 h-1 w-10 rounded-full bg-raised sm:hidden"></div>
 		<div class="flex items-center gap-3 border-b border-line px-5 py-3">
@@ -138,10 +138,15 @@
 			</div>
 			<div class="min-w-0">
 				<p class="truncate font-semibold">{item.title}</p>
-				<p class="text-xs text-ink-soft">
-					{item.year ?? '—'} · {item.type === 'movie' ? 'Movie' : 'Show'}{details?.watched
-						? ' · ✓ Watched'
-						: ''}
+				<p class="text-sm text-ink-soft">
+					{[
+						item.type === 'movie' ? 'Film' : 'Show',
+						item.year,
+						...(item.details ?? []),
+						details?.watched ? 'Watched' : null
+					]
+						.filter(Boolean)
+						.join(', ')}
 				</p>
 			</div>
 		</div>
@@ -152,7 +157,7 @@
 			<!-- Play shows with no box too (0.9.5): it opens the "Add your Kodi box" sheet. -->
 			{#if released}
 				<button type="button" onclick={play} disabled={busy} class={row}>
-					<span class="flex w-5 justify-center text-danger">
+					<span class="flex w-5 justify-center text-accent">
 						<svg viewBox="0 0 16 16" aria-hidden="true" class="h-3.5 w-3.5 fill-current">
 							<path d="M4 2.5v11l9.5-5.5z" />
 						</svg>

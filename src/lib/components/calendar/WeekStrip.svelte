@@ -3,6 +3,10 @@
 	import { addDays, byDay, parseDay, type CalendarEvent } from '#lib/calendar.ts';
 	import { tmdbImage } from '#lib/tmdb-image.ts';
 
+	/**
+	 * "This week" on Home: a column for each of the next 7 days. Off by default
+	 * since the black glass look (Coming up shows the week), but still in Edit Home.
+	 */
 	type Props = { events: CalendarEvent[]; today: string };
 
 	let { events, today }: Props = $props();
@@ -22,31 +26,19 @@
 			: resolve('/show/[id]', { id: String(e.tmdbId) });
 </script>
 
-<!-- Next 7 days, one column each; scrolls sideways on phones. -->
-<div class="flex gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-7">
+<!-- Scrolls sideways on phones. -->
+<div class="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 md:grid md:grid-cols-7">
 	{#each days as day, i (day)}
 		{@const list = map.get(day) ?? []}
-		<!-- Today stands out (Home redesign, 0.8.0: it replaced the "Out today" row). -->
-		<div
-			class="shrink-0 rounded-lg p-2 ring-1 md:w-auto {i === 0
-				? 'w-44 bg-peach ring-ink'
-				: 'w-36 bg-panel ring-line'}"
-		>
-			<p class="mb-2 text-xs font-semibold uppercase {i === 0 ? 'text-danger' : 'text-ink-soft'}">
+		<div class="shrink-0 rounded-pic bg-raised p-2 md:w-auto {i === 0 ? 'w-44' : 'w-36'}">
+			<p class="mb-2 text-sm font-semibold {i === 0 ? 'text-accent' : 'text-ink-soft'}">
 				{dayName(day, i)}
 			</p>
-			{#if list.length === 0}
-				<p class="text-xs text-ink-soft">—</p>
-			{/if}
 			<div class="space-y-2">
 				{#each list as e (e.id)}
 					{@const src = tmdbImage(e.posterPath, 'w92')}
-					<a href={href(e)} class="flex gap-2 rounded hover:bg-raised">
-						<div
-							class="h-12 w-8 shrink-0 overflow-hidden rounded bg-raised {e.tag
-								? 'ring-2 ring-ink'
-								: ''}"
-						>
+					<a href={href(e)} class="flex gap-2">
+						<div class="h-12 w-8 shrink-0 overflow-hidden rounded-md bg-panel">
 							{#if src}<img {src} alt="" loading="lazy" class="h-full w-full object-cover" />{/if}
 						</div>
 						<div class="min-w-0">
@@ -55,6 +47,8 @@
 							{#if e.tag && e.code}<p class="truncate text-xs text-ink-soft">{e.tag}</p>{/if}
 						</div>
 					</a>
+				{:else}
+					<p class="text-xs text-ink-soft">Nothing</p>
 				{/each}
 			</div>
 		</div>

@@ -41,8 +41,8 @@
 		onclick={toggleLike}
 		disabled={saving}
 		aria-pressed={liked}
-		class="-mt-2 mb-6 rounded-md px-3 py-1.5 text-sm font-medium ring-1 transition disabled:opacity-60 {liked
-			? 'bg-peach ring-ink hover:bg-peach'
+		class="mb-4 rounded-pic px-3 py-1.5 text-sm font-medium ring-1 transition disabled:opacity-60 {liked
+			? 'bg-selected text-selected-ink ring-line'
 			: 'bg-raised ring-line hover:bg-raised'}"
 	>
 		{liked ? '♥ Liked' : '♡ Like list'}

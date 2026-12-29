@@ -35,30 +35,26 @@
 <PageHeader title="History" subtitle="Your 100 most recent films and episodes." />
 
 {#if !data.history.ok}
-	<p class="rounded-md border border-ink bg-peach p-4 text-sm">{data.history.message}</p>
+	<p class="glass p-4 text-sm">{data.history.message}</p>
 {:else if days.length === 0}
 	<p class="py-12 text-center text-ink-soft">Nothing watched yet.</p>
 {:else}
-	<div class="space-y-8">
+	<div class="space-y-3">
 		{#each days as day (day.label)}
-			<section>
-				<h2 class="mb-2 text-[27px]">{day.label}</h2>
-				<ul class="divide-y divide-line rounded-lg bg-panel ring-1 ring-line">
+			<section class="glass px-3.5 pt-4 pb-1">
+				<h2 class="mb-2 text-xl">{day.label}</h2>
+				<ul class="divide-y divide-line">
 					{#each day.entries as entry (`${entry.type}-${entry.tmdbId}-${entry.watchedAt}`)}
 						{@const poster = tmdbImage(entry.posterPath, 'w92')}
 						<li>
-							<a href={href(entry)} class="flex items-center gap-3 px-3 py-2 hover:bg-raised">
-								<div class="h-12 w-8 shrink-0 overflow-hidden rounded bg-raised">
+							<a href={href(entry)} class="flex items-center gap-3 py-2">
+								<div class="h-12 w-8 shrink-0 overflow-hidden rounded-md bg-raised">
 									{#if poster}<img
 											src={poster}
 											alt=""
 											loading="lazy"
 											class="h-full w-full object-cover"
-										/>{:else}<span
-											class="flex h-full items-center justify-center text-xs text-ink-soft"
-										>
-											{entry.type === 'movie' ? '🎬' : '📺'}
-										</span>{/if}
+										/>{/if}
 								</div>
 								<div class="min-w-0 flex-1">
 									<p class="truncate text-sm font-medium">{entry.title}</p>

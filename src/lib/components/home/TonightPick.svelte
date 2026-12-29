@@ -21,14 +21,14 @@
 	);
 </script>
 
-<div class="flex gap-3.5 rounded-xl bg-panel p-3 ring-1 ring-line">
+<div class="flex gap-3.5">
 	<a {href} class="w-24 shrink-0">
-		<div class="aspect-[2/3] overflow-hidden rounded-md bg-raised">
+		<div class="aspect-[2/3] overflow-hidden rounded-pic bg-raised">
 			{#if poster}<img src={poster} alt="" class="h-full w-full object-cover" />{/if}
 		</div>
 	</a>
 	<div class="flex min-w-0 flex-1 flex-col gap-1">
-		<a {href} class="text-[17px] leading-tight font-bold hover:underline">{pick.title}</a>
+		<a {href} class="text-[17px] leading-tight font-semibold hover:underline">{pick.title}</a>
 		<p class="text-xs text-ink-soft">{pick.meta}</p>
 		<p class="text-xs leading-snug text-ink">{pick.why}</p>
 		<div class="mt-auto flex items-center gap-2 pt-2">
@@ -48,7 +48,7 @@
 					onclick={() => (index = (index + 1) % picks.length)}
 					aria-label="Shuffle: pick another"
 					title="Pick another"
-					class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-page ring-1 ring-line hover:bg-raised"
+					class="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-pic bg-raised ring-1 ring-line hover:bg-selected"
 				>
 					<svg
 						viewBox="0 0 24 24"

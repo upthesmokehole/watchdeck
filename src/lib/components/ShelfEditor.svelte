@@ -303,7 +303,7 @@
 	);
 
 	const smallButton =
-		'flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-ink ring-1 ring-line hover:text-ink disabled:opacity-30';
+		'flex h-9 w-9 shrink-0 items-center justify-center rounded-pic text-ink ring-1 ring-line hover:text-ink disabled:opacity-30';
 	const label = 'mb-1.5 text-xs font-semibold tracking-wide text-ink-soft uppercase';
 </script>
 
@@ -322,7 +322,7 @@
 		type="button"
 		onclick={() => void done()}
 		disabled={leaving}
-		class="rounded-md bg-night px-4 py-1.5 text-sm font-semibold text-white hover:bg-night/90 disabled:opacity-60"
+		class="rounded-pic bg-raised px-4 py-1.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-selected disabled:opacity-60"
 	>
 		{leaving ? 'Saving…' : 'Done'}
 	</button>
@@ -330,7 +330,7 @@
 
 <ol class="mb-6 max-w-lg space-y-2">
 	{#each shelves as shelf, i (shelf.id)}
-		<li class="rounded-lg bg-panel ring-1 ring-line">
+		<li class="glass">
 			<div class="flex items-center gap-2 p-2 pl-3">
 				<button
 					type="button"
@@ -389,7 +389,7 @@
 							maxlength={MAX_TITLE}
 							placeholder={defaultTitle(shelf.source, shelf.media)}
 							oninput={(e) => change(shelf, 'title', e.currentTarget.value || null)}
-							class="mt-1.5 w-full rounded-md border border-line bg-page px-3 py-1.5 text-sm focus:border-ink focus:outline-none"
+							class="mt-1.5 w-full rounded-pic border border-line bg-page px-3 py-1.5 text-sm focus:border-ink focus:outline-none"
 						/>
 					</label>
 
@@ -446,7 +446,7 @@
 					<button
 						type="button"
 						onclick={() => remove(shelf.id)}
-						class="rounded-md px-3 py-1.5 text-sm text-danger ring-1 ring-ink hover:bg-peach"
+						class="rounded-pic px-3 py-1.5 text-sm text-danger ring-1 ring-line hover:bg-raised"
 					>
 						{shelf.source.kind === 'home' ? `Remove from ${pageName}` : 'Remove shelf'}
 					</button>
@@ -471,12 +471,12 @@
 		<button
 			type="button"
 			onclick={() => (adding = true)}
-			class="mb-6 rounded-md bg-night px-4 py-2 text-sm font-semibold text-white hover:bg-night/90"
+			class="mb-6 rounded-pic bg-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line hover:bg-selected"
 		>
 			Add a shelf
 		</button>
 	{:else}
-		<section class="mb-6 rounded-lg bg-panel p-3 ring-1 ring-line">
+		<section class="mb-6 glass p-3">
 			<div class="mb-3 flex items-start justify-between gap-2">
 				<div class="flex flex-wrap gap-2">
 					<Chip pressed={addTab === 'built-in'} onclick={() => (addTab = 'built-in')}>
@@ -528,7 +528,7 @@
 			type="button"
 			onclick={reset}
 			disabled={!custom}
-			class="rounded-md px-3 py-1.5 text-sm ring-1 ring-line hover:bg-raised disabled:opacity-40"
+			class="rounded-pic px-3 py-1.5 text-sm ring-1 ring-line hover:bg-raised disabled:opacity-40"
 		>
 			{confirmReset
 				? 'Tap again to reset'
@@ -541,7 +541,7 @@
 
 <!-- Always in reach: a Done button above the tab bar, with the save status beside it. -->
 <div
-	class="sticky z-20 -mx-4 mb-4 flex max-w-lg items-center justify-between gap-3 border-t border-line bg-page/95 px-4 py-3 backdrop-blur max-sm:bottom-[calc(var(--bars)-0.75rem)] sm:bottom-0"
+	class="sticky z-20 -mx-3 mb-4 flex max-w-lg items-center justify-between gap-3 border-t border-line bg-page px-4 py-3 max-sm:bottom-[calc(var(--bars)-0.75rem)] sm:bottom-0 sm:-mx-4"
 >
 	<p class="text-xs text-ink-soft" aria-live="polite">
 		{status === 'saving' ? 'Saving…' : status === 'saved' ? 'All changes saved' : ''}
@@ -617,7 +617,7 @@
 			type="button"
 			disabled={filterAdded || (genre?.tv === null && filterMedia === 'show')}
 			onclick={addFilter}
-			class="shrink-0 rounded-md bg-night px-3 py-1.5 text-sm font-semibold text-white hover:bg-night/90 disabled:opacity-50"
+			class="shrink-0 rounded-pic bg-raised px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-selected disabled:opacity-50"
 		>
 			{filterAdded ? 'Added' : 'Add'}
 		</button>
@@ -668,7 +668,7 @@
 			maxlength={500}
 			placeholder="Search lists, or paste a trakt.tv or mdblist.com link"
 			aria-label="Search lists, or paste a link"
-			class="mb-3 w-full rounded-md border border-line bg-page px-3 py-2 text-sm focus:border-ink focus:outline-none"
+			class="mb-3 w-full rounded-pic border border-line bg-page px-3 py-2 text-sm focus:border-ink focus:outline-none"
 		/>
 	</form>
 	{#if findError}

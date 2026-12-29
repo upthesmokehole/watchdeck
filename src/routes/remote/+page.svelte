@@ -88,7 +88,7 @@
 	}
 
 	const small =
-		'flex h-12 flex-col items-center justify-center rounded-xl bg-panel text-xs text-ink ring-1 ring-line active:bg-raised select-none';
+		'flex h-12 flex-col items-center justify-center rounded-xl bg-panel text-[11px] text-ink ring-1 ring-line active:bg-raised select-none';
 	const arrow =
 		'absolute flex items-center justify-center text-ink active:bg-raised select-none [touch-action:none] [-webkit-touch-callout:none]';
 </script>
@@ -112,7 +112,7 @@
 <!-- On phones this fills the screen exactly (see fitScreen in the layout): the D-pad shrinks to fit. -->
 <div class="mx-auto flex w-full max-w-sm flex-col max-sm:min-h-0 max-sm:flex-1">
 	<div class="flex items-center justify-between gap-2">
-		<h1 class="text-4xl max-sm:sr-only">Remote</h1>
+		<h1 class="text-2xl font-bold">Remote</h1>
 		{#if devices.length > 1}
 			<select
 				value={np.deviceId}
@@ -199,7 +199,7 @@
 				<button
 					type="button"
 					onclick={() => press('select')}
-					class="absolute inset-1/4 rounded-full bg-raised text-lg font-semibold ring-1 ring-line select-none active:bg-pink"
+					class="absolute inset-1/4 rounded-full bg-raised text-lg font-semibold ring-1 ring-line select-none active:bg-selected"
 				>
 					OK
 				</button>
@@ -245,7 +245,7 @@
 				aria-label="Text to send to Kodi"
 				class="min-w-0 flex-1 rounded-md border border-line bg-panel px-3 py-2 text-base placeholder:text-ink-soft focus:border-ink focus:outline-none"
 			/>
-			<button class="rounded-md bg-night px-4 text-sm font-semibold text-white">Send</button>
+			<button class="rounded-md bg-ink px-4 text-sm font-semibold text-page">Send</button>
 		</form>
 		<p class="mt-1 hidden text-xs text-ink-soft sm:block">
 			For searches and logins: open Kodi’s keyboard on the TV first.

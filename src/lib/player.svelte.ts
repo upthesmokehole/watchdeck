@@ -118,16 +118,14 @@ export function seekTo(seconds: number) {
 	run({ command: 'seek-to', percentage: (seconds / np.playing.total) * 100 });
 }
 
+/** No "are you sure?" here (black glass look): Play is one tap away if it was a slip. */
 export function stop() {
-	const { heading, sub } = nowTitle();
-	if (!confirm(`Stop ${[heading, sub].filter(Boolean).join(', ')} on ${deviceName()}?`)) return;
 	closeScreens();
 	run({ command: 'stop' });
 }
 
 export function nextEpisode() {
 	const { heading } = nowTitle();
-	if (!confirm(`Play the next episode of ${heading} on ${deviceName()}?`)) return;
 	closeScreens();
 	np.pending = { what: `${heading} next episode`, until: Date.now() + 90_000 };
 	run({ command: 'next-episode' });

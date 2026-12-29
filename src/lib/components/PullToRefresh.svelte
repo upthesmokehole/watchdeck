@@ -80,9 +80,9 @@
 				viewBox="0 0 24 24"
 				aria-hidden="true"
 				class="h-5 w-5 fill-none stroke-current stroke-2 {refreshing
-					? 'animate-spin text-danger'
+					? 'animate-spin text-ink'
 					: pull >= THRESHOLD
-						? 'text-danger'
+						? 'text-ink'
 						: 'text-ink-soft'}"
 				style={refreshing ? '' : `transform: rotate(${pull * 3}deg)`}
 				stroke-linecap="round"

@@ -5,6 +5,7 @@
 	/**
 	 * Phone navigation (Phase 10): a tab bar along the bottom, like most apps.
 	 * Hidden from the sm breakpoint up, where the header links are shown instead.
+	 * More is a page since the black glass look, so its links aren't behind a pop-up.
 	 * The owner chose to keep these six, with their symbols, in the TV guide look.
 	 */
 
@@ -14,27 +15,16 @@
 		{ href: resolve('/discover'), label: 'Discover', icon: 'discover' },
 		{ href: resolve('/search'), label: 'Search', icon: 'search' },
 		{ href: resolve('/calendar'), label: 'Calendar', icon: 'calendar' },
-		{ href: resolve('/remote'), label: 'Remote', icon: 'remote' }
+		{ href: resolve('/remote'), label: 'Remote', icon: 'remote' },
+		{ href: resolve('/more'), label: 'More', icon: 'more' }
 	];
-	const more = [
-		{ href: resolve('/up-next'), label: 'Up Next' },
-		{ href: resolve('/watchlist'), label: 'Watchlist' },
-		{ href: resolve('/history'), label: 'History' },
-		{ href: resolve('/settings'), label: 'Settings' }
-	];
-
-	let moreOpen = $state(false);
 	const path = $derived(page.url.pathname);
-	const inMore = $derived(more.some((m) => path.startsWith(m.href)));
-
-	// Close the More menu after navigating.
-	$effect(() => {
-		void path;
-		moreOpen = false;
-	});
-
-	const tabClass = (active: boolean) =>
-		`flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-md ${active ? 'bg-page text-ink' : ''}`;
+	/** Pages reached from More light up its tab. */
+	const inMore = $derived(
+		[resolve('/up-next'), resolve('/watchlist'), resolve('/history'), resolve('/settings')].some(
+			(p) => path.startsWith(p)
+		)
+	);
 </script>
 
 {#snippet icon(name: Icon)}
@@ -69,48 +59,26 @@
 	</svg>
 {/snippet}
 
-{#if moreOpen}
-	<button
-		type="button"
-		aria-label="Close menu"
-		onclick={() => (moreOpen = false)}
-		class="fixed inset-0 z-40 bg-night/50 sm:hidden"
-	></button>
-	<div
-		class="fixed right-0 bottom-[var(--tabs)] z-50 w-52 bg-pink px-4 pt-1 pb-2 text-ink sm:hidden"
-	>
-		{#each more as m (m.href)}
-			<a
-				href={m.href}
-				aria-current={path.startsWith(m.href) ? 'page' : undefined}
-				class="block border-line py-3 text-lg font-bold not-first:border-t-2 aria-[current]:underline"
-			>
-				{m.label}
-			</a>
-		{/each}
-	</div>
-{/if}
-
 <nav
 	aria-label="Main"
-	class="fixed inset-x-0 bottom-0 z-40 bg-night pb-[env(safe-area-inset-bottom)] text-white sm:hidden"
+	class="fixed inset-x-0 bottom-0 z-40 border-t border-line bar-glass pb-[env(safe-area-inset-bottom)] text-bar-ink sm:hidden"
 >
 	<div class="grid h-[66px] grid-cols-6 items-center px-1.5 text-xs font-semibold">
 		{#each tabs as tab (tab.href)}
-			{@const active = tab.href === '/' ? path === '/' : path.startsWith(tab.href)}
-			<a href={tab.href} aria-current={active ? 'page' : undefined} class={tabClass(active)}>
+			{@const active =
+				tab.href === '/'
+					? path === '/'
+					: path.startsWith(tab.href) || (tab.icon === 'more' && inMore)}
+			<a
+				href={tab.href}
+				aria-current={active ? 'page' : undefined}
+				class="flex h-[54px] flex-col items-center justify-center gap-0.5 rounded-pic {active
+					? 'bg-selected text-selected-ink'
+					: ''}"
+			>
 				{@render icon(tab.icon)}
 				{tab.label}
 			</a>
 		{/each}
-		<button
-			type="button"
-			onclick={() => (moreOpen = !moreOpen)}
-			aria-expanded={moreOpen}
-			class={tabClass(inMore || moreOpen)}
-		>
-			{@render icon('more')}
-			More
-		</button>
 	</div>
 </nav>

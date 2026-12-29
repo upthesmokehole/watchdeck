@@ -79,9 +79,9 @@
 {/snippet}
 
 {#if visible}
-	<section class="mb-6 rounded-lg bg-panel p-3 ring-1 ring-line" aria-label="Add to home screen">
+	<section class="mb-3 glass p-3" aria-label="Add to home screen">
 		<div class="flex items-center gap-3">
-			<img src="/icon-192.png" alt="" class="h-10 w-10 shrink-0 rounded-lg" />
+			<img src="/icon-192.png" alt="" class="h-10 w-10 shrink-0 rounded-pic" />
 			<div class="min-w-0 flex-1">
 				<p class="text-sm font-medium">Add Watchdeck to your home screen</p>
 				<p class="text-xs text-ink-soft">One tap to open it, like an app.</p>
@@ -90,7 +90,7 @@
 				<button
 					type="button"
 					onclick={() => (open = true)}
-					class="shrink-0 rounded-md bg-night px-3 py-1.5 text-sm font-semibold text-white"
+					class="shrink-0 rounded-pic bg-raised px-3 py-1.5 text-sm font-semibold text-ink ring-1 ring-line hover:bg-selected"
 				>
 					How?
 				</button>
@@ -137,7 +137,7 @@
 				<button
 					type="button"
 					onclick={dismiss}
-					class="w-full rounded-md bg-night px-4 py-2 text-sm font-semibold text-white"
+					class="w-full rounded-pic bg-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line hover:bg-selected"
 				>
 					Done, hide this
 				</button>

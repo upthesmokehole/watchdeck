@@ -14,7 +14,7 @@
 	<title>Status · Watchdeck</title>
 </svelte:head>
 
-<h1 class="mb-1 text-4xl font-semibold">Connection status</h1>
+<h1 class="mb-1 text-[27px]">Connection status</h1>
 <p class="mb-6 text-sm text-ink-soft">Checked {formatTime(data.checkedAt)}</p>
 
 <div class="grid gap-4 md:grid-cols-2">

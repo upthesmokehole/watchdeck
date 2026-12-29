@@ -21,7 +21,7 @@
 />
 
 {#if !data.upNext.ok}
-	<p class="rounded-md border border-ink bg-peach p-4 text-sm">{data.upNext.message}</p>
+	<p class="glass p-4 text-sm">{data.upNext.message}</p>
 {:else if items.length === 0}
 	<p class="py-12 text-center text-ink-soft">You're all caught up.</p>
 {:else}

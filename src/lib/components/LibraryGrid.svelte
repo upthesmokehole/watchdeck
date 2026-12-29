@@ -64,13 +64,13 @@
 </script>
 
 <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-	<div class="flex gap-1 rounded-md bg-panel p-1 text-sm">
+	<div class="flex gap-1 rounded-pic bg-panel p-1 text-sm">
 		{#each [['all', 'All'], ['movie', 'Movies'], ['show', 'Shows']] as const as [key, label] (key)}
 			<button
 				type="button"
 				onclick={() => (kind = key)}
 				class="rounded px-3 py-1 {kind === key
-					? 'bg-night text-white'
+					? 'bg-selected text-selected-ink'
 					: 'text-ink-soft hover:text-ink'}"
 			>
 				{label} <span class="text-xs">{counts[key]}</span>
@@ -79,7 +79,7 @@
 	</div>
 	<label class="flex items-center gap-2 text-sm text-ink-soft">
 		Sort
-		<select bind:value={sort} class="rounded-md border border-line bg-panel px-2 py-1 text-ink">
+		<select bind:value={sort} class="rounded-pic border border-line bg-panel px-2 py-1 text-ink">
 			{#each sorts as s (s.key)}
 				<option value={s.key}>{s.label}</option>
 			{/each}

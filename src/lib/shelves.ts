@@ -102,12 +102,17 @@ export const HOME_SECTIONS = [
 	{
 		key: 'coming-up',
 		name: 'Coming up for you',
-		label: 'The next three dates for your shows and watchlist'
+		label: 'The next seven days, then the next dates for your shows and watchlist'
+	},
+	{
+		key: 'watchlist',
+		name: 'Your watchlist',
+		label: 'Titles on your watchlist that are out, ready to play'
 	},
 	{
 		key: 'trending',
 		name: 'Trending list',
-		label: "Four titles everyone's watching, each with a one-tap +"
+		label: "What everyone's watching, each with a one-tap +"
 	},
 	{ key: 'continue', name: 'Continue watching', label: "The rest of the shows you're watching" },
 	{ key: 'tonight', name: 'Pick for tonight', label: 'A title from your watchlist that suits you' },
@@ -302,16 +307,17 @@ export function defaultLayout(): Layout {
 	};
 }
 
+/** What Home starts with (black glass look). The other sections are offered in Edit Home. */
+const DEFAULT_HOME: HomeSection[] = ['up-next', 'continue', 'coming-up', 'watchlist', 'trending'];
+
 /**
- * Home for anyone who hasn't edited it: every section, in the TV guide order
- * (Coming up and the trending list joined the 0.8.0 ones). A Home you've
- * edited stays as you left it; the new sections are offered in Edit Home.
- * The ids are the section names.
+ * Home for anyone who hasn't edited it. A Home you've edited stays as you left
+ * it; new sections are offered in Edit Home. The ids are the section names.
  */
 export function defaultHomeLayout(): Layout {
 	return {
 		v: 1,
-		shelves: HOME_SECTIONS.map((h) => newShelf({ kind: 'home', section: h.key }, h.key))
+		shelves: DEFAULT_HOME.map((section) => newShelf({ kind: 'home', section }, section))
 	};
 }
 

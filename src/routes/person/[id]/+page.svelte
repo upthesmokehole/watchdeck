@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Shelf from '#lib/components/discover/Shelf.svelte';
 	import Chip from '#lib/components/Chip.svelte';
+	import Panel from '#lib/components/Panel.svelte';
 	import PosterCard from '#lib/components/PosterCard.svelte';
 	import PosterGrid from '#lib/components/PosterGrid.svelte';
 	import { friendlyDate, type LibraryItem } from '#lib/library.ts';
@@ -83,7 +84,9 @@
 			.filter((c) => !watched.has(k(c)) && wellRated(c))
 			.sort((a, b) => b.vote - a.vote)
 			.slice(0, 15)
-			.map((c) => toItem(c, `★ ${c.vote.toFixed(1)} · ${c.roles[0] ?? ''}`.replace(/ · $/, '')))
+			.map((c) =>
+				toItem(c, [`${c.vote.toFixed(1)} out of 10`, c.roles[0]].filter(Boolean).join(', '))
+			)
 	);
 
 	// --- Filmography ------------------------------------------------------------
@@ -119,21 +122,21 @@
 	});
 
 	const tabClass = (active: boolean) =>
-		`rounded px-3 py-1 ${active ? 'bg-night text-white' : 'text-ink-soft hover:text-ink'}`;
+		`rounded px-3 py-1 ${active ? 'bg-selected text-selected-ink' : 'text-ink-soft hover:text-ink'}`;
 </script>
 
 <svelte:head>
 	<title>{person.name} · Watchdeck</title>
 </svelte:head>
 
-<section class="mb-8 flex flex-col gap-6 sm:flex-row">
+<section class="mb-5 flex flex-col gap-5 px-1 sm:flex-row">
 	<div class="w-36 shrink-0 sm:w-48">
-		<div class="aspect-[2/3] overflow-hidden rounded-md bg-raised ring-1 ring-line">
+		<div class="aspect-[2/3] overflow-hidden rounded-pic bg-raised ring-1 ring-line">
 			{#if photo}<img src={photo} alt={person.name} class="h-full w-full object-cover" />{/if}
 		</div>
 	</div>
 	<div class="min-w-0 flex-1">
-		<h1 class="text-3xl font-bold sm:text-4xl">{person.name}</h1>
+		<h1 class="text-[27px]">{person.name}</h1>
 		<p class="mt-2 flex flex-wrap gap-x-3 text-sm text-ink">
 			{#each facts as fact, i (i)}<span>{fact}</span>{/each}
 		</p>
@@ -141,10 +144,10 @@
 		{#if released.length && !data.marksError}
 			<div class="mt-4 max-w-sm">
 				<p class="text-sm">
-					You've seen <strong>{seen}</strong> of {released.length} · {percent}%
+					You've seen <strong>{seen}</strong> of {released.length}, {percent}%
 				</p>
 				<div class="mt-1 h-2 overflow-hidden rounded-full bg-raised">
-					<div class="h-full bg-teal" style="width: {percent}%"></div>
+					<div class="h-full bg-accent" style="width: {percent}%"></div>
 				</div>
 			</div>
 		{/if}
@@ -160,7 +163,7 @@
 			<button
 				type="button"
 				onclick={() => (bioOpen = !bioOpen)}
-				class="mt-1 text-sm text-ink-soft hover:text-ink"
+				class="min-h-11 text-[15px] text-selected-ink"
 			>
 				{bioOpen ? 'Show less' : 'Read more'}
 			</button>
@@ -180,16 +183,16 @@
 	{watched}
 />
 
-<section>
+<Panel>
 	<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-		<h2 class="text-[27px] font-semibold">
+		<h2 class="text-xl">
 			Filmography <span class="text-sm font-normal text-ink-soft">({filmography.length})</span>
 		</h2>
 		<Chip pressed={hideWatched} onclick={() => (hideWatched = !hideWatched)}>Hide watched</Chip>
 	</div>
 
 	<div class="mb-5 flex flex-wrap gap-3 text-sm">
-		<div class="flex gap-1 rounded-md bg-panel p-1">
+		<div class="flex gap-1 rounded-pic bg-panel p-1">
 			{#each [['all', 'All'], ['movie', 'Films'], ['show', 'Shows']] as const as [value, label] (value)}
 				<button type="button" class={tabClass(kind === value)} onclick={() => (kind = value)}>
 					{label}
@@ -197,7 +200,7 @@
 			{/each}
 		</div>
 		{#if departments.length > 1}
-			<div class="flex gap-1 rounded-md bg-panel p-1">
+			<div class="flex gap-1 rounded-pic bg-panel p-1">
 				<button
 					type="button"
 					class={tabClass(department === 'all')}
@@ -214,7 +217,7 @@
 		{/if}
 		<select
 			bind:value={sort}
-			class="rounded-md bg-panel px-3 py-1.5 text-ink ring-1 ring-line"
+			class="rounded-pic bg-panel px-3 py-1.5 text-ink ring-1 ring-line"
 			aria-label="Sort"
 		>
 			<option value="newest">Newest first</option>
@@ -228,23 +231,19 @@
 	{:else}
 		<PosterGrid>
 			{#each filmography as c (k(c))}
-				<div>
-					<PosterCard
-						type={c.type}
-						id={c.id}
-						title={c.title}
-						year={c.year}
-						posterPath={c.posterPath}
-						comingUp={c.date && c.date > today
-							? { date: c.date, label: c.type === 'movie' ? 'Film release' : 'Series premiere' }
-							: null}
-						watched={watched.has(k(c))}
-					/>
-					<p class="truncate text-xs text-ink-soft" title={c.roles.join(', ')}>
-						{c.roles.join(', ') || (c.date ? '' : 'In development')}
-					</p>
-				</div>
+				<PosterCard
+					type={c.type}
+					id={c.id}
+					title={c.title}
+					year={c.year}
+					posterPath={c.posterPath}
+					comingUp={c.date && c.date > today
+						? { date: c.date, label: c.type === 'movie' ? 'Film release' : 'Series premiere' }
+						: null}
+					watched={watched.has(k(c))}
+					note={c.roles.join(', ') || (c.date ? null : 'In development')}
+				/>
 			{/each}
 		</PosterGrid>
 	{/if}
-</section>
+</Panel>

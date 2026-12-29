@@ -69,7 +69,7 @@ export type NowInfoPerson = {
 	profilePath: string | null;
 };
 
-/** Cast and info for what's playing, loaded on tap (never part of the poll). */
+/** Cast and summary for what's playing, loaded when the player opens (never part of the poll). */
 export type NowInfo = {
 	type: 'movie' | 'show';
 	/** Null when TMDB couldn't answer and the cast is Kodi's own. */

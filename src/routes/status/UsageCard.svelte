@@ -55,9 +55,9 @@
 	const n = (x: number) => x.toLocaleString();
 </script>
 
-<section class="rounded-lg border border-line bg-panel p-5 md:col-span-2">
+<section class="glass p-5 md:col-span-2">
 	<header class="mb-4">
-		<h2 class="text-[27px] font-semibold">MDBList usage today</h2>
+		<h2 class="text-xl">MDBList usage today</h2>
 		<p class="text-xs text-ink-soft">Counted by this copy of Watchdeck, since midnight UTC.</p>
 	</header>
 
@@ -78,7 +78,7 @@
 			aria-valuenow={used}
 		>
 			<div
-				class="h-full rounded-full {low ? 'bg-page' : 'bg-night'}"
+				class="h-full rounded-full bg-accent"
 				style:width="{Math.min(100, (used / seen.limit) * 100)}%"
 			></div>
 		</div>
@@ -110,7 +110,7 @@
 					<span class="truncate text-ink">{cause.label}</span>
 					<span class="h-2 rounded-r bg-raised">
 						<span
-							class="block h-full rounded-r bg-night"
+							class="block h-full rounded-r bg-ink-soft"
 							style:width="{(cause.count / topCause) * 100}%"
 						></span>
 					</span>
@@ -132,8 +132,8 @@
 						class="block w-full rounded-t-sm {!count
 							? 'bg-raised'
 							: picked === hour
-								? 'bg-night'
-								: 'bg-night'}"
+								? 'bg-accent'
+								: 'bg-ink-soft'}"
 						style:height={count ? `${Math.max(6, (count / topHour) * 100)}%` : '1px'}
 					></span>
 				</button>
