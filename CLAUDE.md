@@ -109,8 +109,17 @@ All user data lives in MDBList; Watchdeck stores nothing of its own except:
   "New" (`freshness()` in `lib/library.ts`) means the next episode aired after you last watched,
   within `FRESH_DAYS` (21).
 - **UI:**
-  - Bottom `TabBar` on phones (Home, Discover, Search, Calendar, Remote, More); `NowPlayingBar`
-    sits above it.
+  - Colours and fonts are theme tokens in `layout.css` (`page`, `glass`, `ink`, `ink-soft`, `play`, `selected`…, light and dark): use
+    those, not Tailwind's palette. The look follows `dev/design`.
+  - Bottom `TabBar` on phones (Home, Discover, Search, Calendar, Remote, More, with icons: the owner's
+    choice over the words in `dev/design`); the Now playing bar
+    (`components/nowplaying/`) sits above it. Heights: `--tabs` and `--mini`.
+  - Cast and info is live only: `server/now-info.ts` holds the title on screen per Kodi box, in
+    memory. Don't cache its actor or guest star calls, and don't add cast to `/api/kodi/now`.
+  - Now playing's screens are shallow history entries (`page.state.now`, `lib/player.svelte.ts`), so
+    Back closes them.
+  - `WatchlistButton` is the one-tap +. Its state is `lib/watchlist.svelte.ts`, from the layout's
+    `marks`: a page's own data must not be called `marks`.
   - Respect `env(safe-area-inset-bottom)`.
   - Use SVG icons, not emoji (emoji render inconsistently, e.g. blue on Windows).
   - Use `Chip` for toggles. `PageHeader` hides its description and Refresh on phones
@@ -135,7 +144,7 @@ $env:ORIGIN='http://localhost:5199'; $env:PORT='5199'; node --env-file=.env buil
 
 - **No automated test suite.** Verify with check, lint and build, then exercise the built app:
   - Use headless Chrome over the DevTools protocol at phone size (390×844, touch on).
-  - Use a fake Kodi JSON-RPC server for playback paths.
+  - Use `dev/fake-kodi.mjs` for playback, and `dev/fake-services.mjs` for Trakt, MDBList and TMDB.
   - Sign in by POSTing an API key to `/welcome?/key`.
   - Real-device checks (phone, Kodi 21.3 on CoreELEC) are done by the owner.
 - **Production cookies are Secure:** over plain HTTP on the LAN, use the dev server.
@@ -171,6 +180,13 @@ $env:ORIGIN='http://localhost:5199'; $env:PORT='5199'; node --env-file=.env buil
 - Ask before merging to main.
 - With user-facing changes, update `CHANGELOG.md` and the README's **Upcoming** list (keep it short; the
   owner wants it kept current as features land or get planned).
+
+### Hand-offs ("next job")
+
+Jobs are planned with the owner in a separate chat and left on the branch `claude/next`, in
+`dev/NEXT.md`. When the owner says "next job", run `git fetch origin claude/next`, read that file from
+that branch and follow it. It's already approved, so build it without asking for a plan to be agreed.
+Merging still needs his OK.
 
 ### Session routine (one feature per session)
 

@@ -30,6 +30,18 @@ export async function cached<T>(key: string, ttlMs: number, fn: () => Promise<T>
 	return load(key, ttlMs, fn);
 }
 
+/**
+ * An answer that's already here (or on its way), without asking for one: for
+ * callers that would rather fetch their own than add to the cache.
+ */
+export function peek<T>(key: string): Promise<T> | undefined {
+	const hit = store.get(key);
+	if (hit && hit.expires > Date.now() && hit.error === undefined) {
+		return Promise.resolve(hit.good!.value as T);
+	}
+	return inFlight.get(key) as Promise<T> | undefined;
+}
+
 async function load<T>(
 	key: string,
 	ttlMs: number,
@@ -48,10 +60,15 @@ async function load<T>(
 	const pending = inFlight.get(key);
 	if (pending) return pending as Promise<T>;
 
-	const promise = fn()
+	const promise: Promise<T> = fn()
 		.then((value) => {
-			store.set(key, { expires: Date.now() + ttlMs, good: { value, savedAt: Date.now() } });
+			// Outdated while it was being fetched (e.g. + tapped mid-load): give this
+			// answer to whoever asked, but don't keep it as current.
+			const current = inFlight.get(key) === promise;
+			const expires = current ? Date.now() + ttlMs : 0;
+			store.set(key, { expires, good: { value, savedAt: Date.now() } });
 			clearStale(key);
+			sweep();
 			return value;
 		})
 		.catch((err: unknown) => {
@@ -60,7 +77,9 @@ async function load<T>(
 			if (good) return serveStale(key, good, err) as T;
 			throw err;
 		})
-		.finally(() => inFlight.delete(key));
+		.finally(() => {
+			if (inFlight.get(key) === promise) inFlight.delete(key);
+		});
 
 	inFlight.set(key, promise);
 	return promise;
@@ -69,6 +88,26 @@ async function load<T>(
 export const MINUTE = 60_000;
 export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
+
+/** How often to look for old entries, and how long past expiry a TMDB one is kept as a fallback. */
+const SWEEP_EVERY = 10 * MINUTE;
+const TMDB_GRACE = HOUR;
+let lastSweep = 0;
+
+/**
+ * Free TMDB answers that expired a while ago. Each title page is a few hundred
+ * KB, and without this every title ever opened stayed in memory until a
+ * restart. Library entries are left alone: they're small, and an old copy is
+ * the fallback when the tracker can't answer.
+ */
+function sweep(): void {
+	const now = Date.now();
+	if (now - lastSweep < SWEEP_EVERY) return;
+	lastSweep = now;
+	for (const [key, entry] of store) {
+		if (key.startsWith('tmdb:') && now - entry.expires > TMDB_GRACE) store.delete(key);
+	}
+}
 
 /**
  * Mark every entry whose key starts with `prefix` for refetching (edits,
@@ -81,6 +120,8 @@ export function invalidate(prefix: string): void {
 		if (entry.good) entry.expires = 0;
 		else store.delete(key);
 	}
+	// Requests already on their way may miss the change: ask again next time.
+	for (const key of inFlight.keys()) if (key.startsWith(prefix)) inFlight.delete(key);
 	void outdateKept(prefix);
 }
 
