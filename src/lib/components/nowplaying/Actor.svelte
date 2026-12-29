@@ -102,7 +102,7 @@
 		</span>
 		<div class="min-w-0 flex-1">
 			<h1 class="text-[26px] break-words">{name}</h1>
-			{#if role}<p class="mt-1.5 text-base text-ink-soft">{role}</p>{/if}
+			{#if role}<p class="mt-1.5 text-base">{role}</p>{/if}
 		</div>
 	</div>
 

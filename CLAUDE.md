@@ -109,7 +109,7 @@ All user data lives in MDBList; Watchdeck stores nothing of its own except:
   "New" (`freshness()` in `lib/library.ts`) means the next episode aired after you last watched,
   within `FRESH_DAYS` (21).
 - **UI:**
-  - Colours and fonts are theme tokens in `layout.css` (`page`, `ink`, `night`, `pink`, `teal`…): use
+  - Colours and fonts are theme tokens in `layout.css` (`page`, `glass`, `ink`, `ink-soft`, `play`, `selected`…, light and dark): use
     those, not Tailwind's palette. The look follows `dev/design`.
   - Bottom `TabBar` on phones (Home, Discover, Search, Calendar, Remote, More, with icons: the owner's
     choice over the words in `dev/design`); the Now playing bar

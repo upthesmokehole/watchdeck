@@ -51,7 +51,7 @@
 	<span
 		class="absolute bottom-0 left-0 min-w-6 rounded-tr-lg px-1.5 text-[15px] leading-6 font-semibold {events.length
 			? 'bg-on-art'
-			: ''} {day === today || chosen ? 'text-accent' : 'text-ink'}"
+			: ''} {day === today || chosen ? 'text-selected-ink' : 'text-ink'}"
 	>
 		{parseDay(day).getDate()}
 	</span>

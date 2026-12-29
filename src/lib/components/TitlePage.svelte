@@ -159,16 +159,17 @@
 		<div class="min-w-0 flex-1">
 			<h1 class="text-[26px] break-words sm:text-[34px]">{title.title}</h1>
 			{#if title.tagline}
-				<p class="mt-1 hidden text-ink-soft italic sm:block">{title.tagline}</p>
+				<p class="mt-1 hidden italic sm:block">{title.tagline}</p>
 			{/if}
-			<p class="mt-2 text-[15px] text-ink-soft">{facts.join(', ')}</p>
+			<!-- Full-strength text: soft grey is too faint straight on bright artwork. -->
+			<p class="mt-2 text-[15px]">{facts.join(', ')}</p>
 			{#if title.crew.length}
-				<p class="mt-1.5 text-[15px] text-ink-soft">
+				<p class="mt-1.5 text-[15px]">
 					{title.type === 'movie' ? 'Directed by' : 'Created by'}
 					{#each title.crew as person, i (person.id)}
 						{i > 0 ? (i === title.crew.length - 1 ? ' & ' : ', ') : ''}<a
 							href={resolve('/person/[id]', { id: String(person.id) })}
-							class="text-ink underline underline-offset-2"
+							class="underline underline-offset-2"
 						>
 							{person.name}
 						</a>

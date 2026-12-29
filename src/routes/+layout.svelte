@@ -223,16 +223,16 @@
 		{/if}
 	</main>
 
-	<footer class="px-4 py-6 text-center text-xs text-ink-soft {fitScreen ? 'max-sm:hidden' : ''}">
+	<footer class="px-4 py-6 text-center text-xs {fitScreen ? 'max-sm:hidden' : ''}">
 		<p>
 			{#if data.user?.service === 'Trakt'}
-				Data via <a href="https://trakt.tv" class="underline hover:text-ink">Trakt</a>. Watchdeck
-				uses Trakt but is not endorsed or certified by Trakt.
+				Data via <a href="https://trakt.tv" class="underline">Trakt</a>. Watchdeck uses Trakt but is
+				not endorsed or certified by Trakt.
 			{:else}
-				Data via <a href="https://mdblist.com" class="underline hover:text-ink">MDBList</a>.
+				Data via <a href="https://mdblist.com" class="underline">MDBList</a>.
 			{/if}
 			This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming data from
-			<a href="https://www.justwatch.com" class="underline hover:text-ink">JustWatch</a>.
+			<a href="https://www.justwatch.com" class="underline">JustWatch</a>.
 		</p>
 	</footer>
 </div>

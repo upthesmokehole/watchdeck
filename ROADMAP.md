@@ -1,6 +1,6 @@
 # Watchdeck roadmap
 
-Status as of 19 December 2026 (0.10.0). See `CHANGELOG.md` for details of each phase.
+Status as of 29 December 2026 (0.10.0, with unreleased work). See `CHANGELOG.md` for details of each phase.
 
 ## Completed
 
@@ -43,12 +43,15 @@ Status as of 19 December 2026 (0.10.0). See `CHANGELOG.md` for details of each p
 | —     | Customisable Home (0.10.0)           | Edit Home: move, rename or remove Home's sections; add Discover shelves (lists, charts, filters); one shared editor     |
 | —     | TV guide look and one-tap +          | New theme and Home sections; + on every poster with Undo; full-screen Now playing. Tested only against pretend services and a pretend Kodi |
 | —     | Cast and info while watching         | Summary, cast, guest stars and actor screens in Now playing; live only, nothing on disk |
+| —     | Black glass look, fewer taps         | Dark or light; five-section Home; one-page player; More page; poster Calendar; original remote layout. Replaces the TV guide colours. Tested only against pretend services and a pretend Kodi |
 
 ## Remaining
 
 **To test now (playback doesn't use MDBList):**
 
-- TV guide look and one-tap + on a real phone, Kodi, Trakt and MDBList account (not released yet).
+- Black glass look on a real phone: scrolling stays smooth, the hold-down menu on an iPhone, posters
+  growing into their pages, "Match phone", and the server's memory on the Pi.
+- One-tap + and the full-screen player on a real phone, Kodi, Trakt and MDBList account (not released yet).
 - Cast and info with a real video from POV, including Kodi's own cast list while TMDB can't be reached.
 - 0.9.5 on the phone: Play on episode pages, the sticky Play bar (it sits above Now playing
   while something plays), the "Add your Kodi box" sheet in a browser with no box, and the bigger

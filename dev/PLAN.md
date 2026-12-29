@@ -24,7 +24,7 @@ Steps 0 to 2 are built, in pull requests 1 to 3. The job to do now is always in 
    - Without an in-memory copy of the current title, the poll would call TMDB every 2 seconds.
    - Tapping an actor makes one live call (`person/{id}` with `combined_credits`), not kept after the page closes. "You've seen them in" comes from watched IDs already loaded.
    - Guest stars cost one call per episode. No TMDB ID from Kodi: hide the button. Show the series summary, not the episode's (spoilers).
-   - Then: **the black glass look** (`dev/NEXT.md`), which comes before step 3.
+   - Then: **the black glass look** (`dev/NEXT.md`), which comes before step 3. Built 29 December 2026; screenshots in `dev/shots/`.
 3. **"I've watched this" for shows**, as a backup when tracking fails: whole show, up to a season, or latest episode. Trakt then puts new episodes in the calendar itself; don't add watched shows to the watchlist, as Trakt removes them again.
    - **Outage queue**, also used by +: save the change on the Pi first ("Saved, waiting for Trakt"), and retry while the app is in use.
    - Keep the time it was tapped. `episodes-watched` has no `watchedAt` today, so add one.

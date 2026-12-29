@@ -245,7 +245,7 @@
 														? friendlyDate(e.airDate)
 														: `Airs ${friendlyDate(e.airDate)}`
 													: 'Date TBA'}{e.runtime ? `, ${e.runtime}m` : ''}{e.rating
-													? `, rated ${e.rating.value.toFixed(1)}`
+													? `, ★ ${e.rating.value.toFixed(1)}`
 													: ''}
 											</span>
 											{#if e.overview}
