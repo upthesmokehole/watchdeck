@@ -3,7 +3,7 @@ import { check } from '#lib/server/errors.ts';
 import { readKodi, summarise } from '#lib/server/kodi.ts';
 import { getShowStates, getWatchlistMarks, prefix } from '#lib/server/library.ts';
 import { provider } from '#lib/server/providers/index.ts';
-import { readHideSpoilers } from '#lib/server/session.ts';
+import { readHideSpoilers, readTheme } from '#lib/server/session.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals, cookies, url }) => {
@@ -23,6 +23,8 @@ export const load: LayoutServerLoad = async ({ locals, cookies, url }) => {
 		marks: marks?.ok ? marks.data : null,
 		// Blur stills and synopses of episodes you haven't watched (Settings, 0.7.0).
 		hideSpoilers: readHideSpoilers(cookies),
+		// Light, dark or the phone's setting (More, black glass look).
+		theme: readTheme(cookies),
 		// Set while some of the page comes from an older copy because the tracker
 		// refused (e.g. MDBList's daily limit is used up): when it's from, and why (0.9.0).
 		stale: locals.user ? staleNotice(prefix()) : null,

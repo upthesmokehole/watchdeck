@@ -1,158 +1,230 @@
 @import 'tailwindcss';
 
 /*
- * Fonts (TV guide look): Barlow and Barlow Condensed, bundled so the app looks
- * right with no internet and never asks Google for them. Licence: fonts/OFL.txt.
- * "latin-ext" is only downloaded when a title needs it (e.g. Polish names).
+ * Font (black glass look): DM Sans, bundled so the app looks right with no
+ * internet and never asks Google for it. Licence: fonts/OFL.txt. "latin-ext"
+ * is only downloaded when a title needs it (e.g. Polish names).
  */
 @font-face {
-	font-family: 'Barlow';
+	font-family: 'DM Sans';
+	font-weight: 400;
+	font-display: swap;
+	src: url('../lib/fonts/dm-sans-latin-ext-400-normal.woff2') format('woff2');
+	unicode-range:
+		U+D, U+20, U+A0, U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148,
+		U+14A-151, U+154-15B, U+15E-165, U+168-17E, U+18F, U+192, U+1FC-1FD, U+218-21B, U+237, U+259,
+		U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9,
+		U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+@font-face {
+	font-family: 'DM Sans';
+	font-weight: 400;
+	font-display: swap;
+	src: url('../lib/fonts/dm-sans-latin-400-normal.woff2') format('woff2');
+	unicode-range:
+		U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+		U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC,
+		U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+	font-family: 'DM Sans';
 	font-weight: 500;
 	font-display: swap;
-	src: url('../lib/fonts/barlow-latin-ext-500-normal.woff2') format('woff2');
+	src: url('../lib/fonts/dm-sans-latin-ext-500-normal.woff2') format('woff2');
 	unicode-range:
-		U+100-113, U+116-12B, U+12D-130, U+133-137, U+139-13E, U+140-148, U+14A-14D, U+14F-151,
-		U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1E80-1E85, U+1EF2-1EF9, U+218-21B,
-		U+2020, U+20A3, U+20BA, U+20BD, U+2113;
+		U+D, U+20, U+A0, U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148,
+		U+14A-151, U+154-15B, U+15E-165, U+168-17E, U+18F, U+192, U+1FC-1FD, U+218-21B, U+237, U+259,
+		U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9,
+		U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
 }
 @font-face {
-	font-family: 'Barlow';
+	font-family: 'DM Sans';
 	font-weight: 500;
 	font-display: swap;
-	src: url('../lib/fonts/barlow-latin-500-normal.woff2') format('woff2');
+	src: url('../lib/fonts/dm-sans-latin-500-normal.woff2') format('woff2');
 	unicode-range:
-		U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
-		U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+		U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+		U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC,
+		U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 @font-face {
-	font-family: 'Barlow';
+	font-family: 'DM Sans';
 	font-weight: 600;
 	font-display: swap;
-	src: url('../lib/fonts/barlow-latin-ext-600-normal.woff2') format('woff2');
+	src: url('../lib/fonts/dm-sans-latin-ext-600-normal.woff2') format('woff2');
 	unicode-range:
-		U+100-113, U+116-12B, U+12D-130, U+133-137, U+139-13E, U+140-148, U+14A-14D, U+14F-151,
-		U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1E80-1E85, U+1EF2-1EF9, U+218-21B,
-		U+2020, U+20A3, U+20BA, U+20BD, U+2113;
+		U+D, U+20, U+A0, U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148,
+		U+14A-151, U+154-15B, U+15E-165, U+168-17E, U+18F, U+192, U+1FC-1FD, U+218-21B, U+237, U+259,
+		U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9,
+		U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
 }
 @font-face {
-	font-family: 'Barlow';
+	font-family: 'DM Sans';
 	font-weight: 600;
 	font-display: swap;
-	src: url('../lib/fonts/barlow-latin-600-normal.woff2') format('woff2');
+	src: url('../lib/fonts/dm-sans-latin-600-normal.woff2') format('woff2');
 	unicode-range:
-		U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
-		U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
-}
-@font-face {
-	font-family: 'Barlow';
-	font-weight: 700;
-	font-display: swap;
-	src: url('../lib/fonts/barlow-latin-ext-700-normal.woff2') format('woff2');
-	unicode-range:
-		U+100-113, U+116-12B, U+12D-130, U+133-137, U+139-13E, U+140-148, U+14A-14D, U+14F-151,
-		U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1E80-1E85, U+1EF2-1EF9, U+218-21B,
-		U+2020, U+20A3, U+20BA, U+20BD, U+2113;
-}
-@font-face {
-	font-family: 'Barlow';
-	font-weight: 700;
-	font-display: swap;
-	src: url('../lib/fonts/barlow-latin-700-normal.woff2') format('woff2');
-	unicode-range:
-		U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
-		U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
-}
-@font-face {
-	font-family: 'Barlow Condensed';
-	font-weight: 700;
-	font-display: swap;
-	src: url('../lib/fonts/barlow-condensed-latin-ext-700-normal.woff2') format('woff2');
-	unicode-range:
-		U+100-113, U+116-12B, U+12D-130, U+133-137, U+139-13E, U+140-148, U+14A-14D, U+14F-151,
-		U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1E80-1E85, U+1EF2-1EF9, U+218-21B,
-		U+2020, U+20A3, U+20BA, U+20BD, U+2113;
-}
-@font-face {
-	font-family: 'Barlow Condensed';
-	font-weight: 700;
-	font-display: swap;
-	src: url('../lib/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
-	unicode-range:
-		U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
-		U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+		U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304,
+		U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC,
+		U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 
 /*
- * The "TV guide" colours (see dev/design). Components use these names, never
- * hex values, so the whole look can be changed here.
+ * The "black glass" colours (see dev/design/black-glass). Components use these
+ * names, never hex values, so the whole look can be changed here. These are the
+ * dark ones, the default; the light ones are below. Red means play, a date or
+ * selected, nothing else.
  */
 @theme {
-	--font-sans: Barlow, system-ui, sans-serif;
-	--font-display: 'Barlow Condensed', Impact, sans-serif;
+	--font-sans: 'DM Sans', system-ui, sans-serif;
+	/* Nothing heavier than 600: it's easier on the eyes. */
+	--font-weight-bold: 600;
 
-	/* The page, and boxes and placeholders on it. */
-	--color-page: #ffdf6b;
-	--color-panel: #fff1bd;
-	--color-raised: #f5ca45;
-	/* Text and rules. */
-	--color-ink: #1b1f4b;
-	--color-ink-soft: #454973;
-	--color-line: #1b1f4b;
-	--color-danger: #9c1740;
-	/* Dark blocks: the Up next card, tab bar and Now playing. */
-	--color-night: #1b1f4b;
-	--color-night-track: #4a4f86;
-	--color-night-line: #6a70ad;
-	--color-night-soft: #c9cbe6;
-	/* Accents: always with ink text on top. */
-	--color-pink: #ff6f82;
-	--color-teal: #8fd0c6;
-	--color-peach: #ffb3a1;
+	/* The page, solid boxes (sheets, the remote), and placeholders. */
+	--color-page: #121214;
+	--color-panel: #212124;
+	--color-raised: #2c2c30;
+	/* See-through panels over the blurred artwork, buttons on pictures, bottom bars. */
+	--color-glass: rgb(32 32 35 / 0.74);
+	--color-edge: rgb(255 255 255 / 0.09);
+	--color-on-art: rgb(20 20 22 / 0.86);
+	--color-bar: rgb(20 20 22 / 0.88);
+	--color-bar-ink: #c9c9cd;
+	/* Text and 1px lines. */
+	--color-ink: #e4e4e6;
+	--color-ink-soft: #aeaeb3;
+	--color-line: #3b3b40;
+	/* Red text: dates, "New", progress. Errors share it, always with words. */
+	--color-accent: #ec6b6b;
+	--color-danger: #ec6b6b;
+	/* Play buttons and tags. */
+	--color-play: #a8353a;
+	--color-play-ink: #f6eeee;
+	/* The chosen tab, day or option. */
+	--color-selected: #36363b;
+	--color-selected-ink: #f08383;
+
+	--radius-pic: 11px;
+	--radius-panel: 18px;
 }
 
+/*
+ * The theme (More › Light or dark) is an attribute on <html>, set by the server
+ * (hooks.server.ts) so the page never flashes the wrong one. "auto" follows the
+ * phone. The light colours are written twice because a media query and a
+ * selector can't share a rule.
+ */
 @layer base {
 	:root {
+		color-scheme: dark;
 		/* Heights of the phone's bottom bars, for everything that sits above them. */
 		--tabs: calc(66px + env(safe-area-inset-bottom));
-		--mini: 76px;
+		--mini: 62px;
+	}
+
+	:root[data-theme='light'] {
+		color-scheme: light;
+		--color-page: #e6e6e8;
+		--color-panel: #f4f4f5;
+		--color-raised: #dcdcdf;
+		--color-glass: rgb(247 247 248 / 0.8);
+		--color-edge: rgb(0 0 0 / 0.08);
+		--color-on-art: rgb(247 247 248 / 0.94);
+		--color-bar: rgb(240 240 242 / 0.92);
+		--color-bar-ink: #3a3a3f;
+		--color-ink: #242427;
+		--color-ink-soft: #56565c;
+		--color-line: #c6c6ca;
+		--color-accent: #a3282e;
+		--color-danger: #a3282e;
+		--color-play-ink: #ffffff;
+		--color-selected: #d0d0d4;
+		--color-selected-ink: #8f2026;
+	}
+
+	@media (prefers-color-scheme: light) {
+		:root[data-theme='auto'] {
+			color-scheme: light;
+			--color-page: #e6e6e8;
+			--color-panel: #f4f4f5;
+			--color-raised: #dcdcdf;
+			--color-glass: rgb(247 247 248 / 0.8);
+			--color-edge: rgb(0 0 0 / 0.08);
+			--color-on-art: rgb(247 247 248 / 0.94);
+			--color-bar: rgb(240 240 242 / 0.92);
+			--color-bar-ink: #3a3a3f;
+			--color-ink: #242427;
+			--color-ink-soft: #56565c;
+			--color-line: #c6c6ca;
+			--color-accent: #a3282e;
+			--color-danger: #a3282e;
+			--color-play-ink: #ffffff;
+			--color-selected: #d0d0d4;
+			--color-selected-ink: #8f2026;
+		}
 	}
 
 	html {
-		color-scheme: light;
 		/* Our own pull-to-refresh replaces the browser's pull-to-reload. */
 		overscroll-behavior-y: contain;
 	}
 
 	body {
-		@apply bg-page font-medium text-ink antialiased;
+		@apply bg-page text-ink antialiased;
 	}
 
 	h1,
 	h2 {
-		font-family: var(--font-display);
-		font-weight: 700;
-		line-height: 1.1;
+		font-weight: 600;
+		line-height: 1.15;
+	}
+
+	button {
+		font-weight: 500;
 	}
 
 	button:not(:disabled) {
 		cursor: pointer;
 	}
 
+	/* Artwork, softened: full-strength posters are hard on the eyes at night. */
+	img {
+		filter: brightness(0.88) saturate(0.8);
+	}
+
 	:focus-visible {
-		outline: 3px solid currentColor;
+		outline: 2px solid var(--color-accent);
 		outline-offset: 2px;
 	}
 }
 
-/* Softer text is hard to read on the coloured blocks, so they use full ink. */
-@utility block-pink {
-	background-color: var(--color-pink);
-	--color-ink-soft: var(--color-ink);
-	--color-danger: var(--color-ink);
+/*
+ * One section of a page. Only a see-through fill, never backdrop-filter: the
+ * picture behind the page is blurred already, and blurring it again for every
+ * panel makes scrolling slow on phones.
+ */
+@utility glass {
+	background-color: var(--color-glass);
+	border: 1px solid var(--color-edge);
+	border-radius: var(--radius-panel);
 }
-@utility block-teal {
-	background-color: var(--color-teal);
-	--color-ink-soft: var(--color-ink);
+
+/* Bottom bars. They don't scroll with the page, so they can afford a real blur. */
+@utility bar-glass {
+	background-color: var(--color-bar);
+	backdrop-filter: blur(18px);
+}
+
+/* The big picture on Home and in the player, fading into the page. */
+@utility fade-down {
+	mask-image: linear-gradient(to bottom, black 62%, transparent);
+}
+
+/* A tapped poster growing into its page (lib/grow.ts). */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+	animation-duration: 300ms;
 }
 
 /* Top loading bar (Phase 11). */
