@@ -44,8 +44,9 @@ Status as of 29 December 2026 (0.11.0). See `CHANGELOG.md` for details of each p
 | —     | One-tap + and full-screen player (0.11.0) | + on every poster with Undo; full-screen Now playing. Tested only against pretend services and a pretend Kodi |
 | —     | Cast and info while watching (0.11.0) | Summary, cast, guest stars and actor screens in Now playing; live only, nothing on disk |
 | —     | Black glass look, fewer taps (0.11.0) | Dark or light; five-section Home; one-page player; More page; poster Calendar; original remote layout. Tested only against pretend services and a pretend Kodi |
-| —     | "I've watched this" (unreleased) | Whole show, up to a season or latest episode; changes made during an outage are saved on the box and sent later. Tested only against pretend services |
-| —     | Missed-watch check (unreleased) | Opt-in; checks five minutes after something passes 80% on the box's Kodi that it was recorded, and adds it if not. Tested only against pretend services |
+| —     | "I've watched this" (0.12.0) | Whole show, up to a season or latest episode; changes made during an outage are saved on the box and sent later. Tested only against pretend services |
+| —     | Missed-watch check (0.12.0) | Opt-in; checks five minutes after something passes 80% on the box's Kodi that it was recorded, and adds it if not. Tested only against pretend services |
+| —     | Own Kodi add-on for the fork (0.12.0) | `service.watchdeck.smokehole` with its own repository; names in `kodi-fork.json` |
 
 ## Remaining
 

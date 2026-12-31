@@ -161,9 +161,12 @@ $env:ORIGIN='http://localhost:5199'; $env:PORT='5199'; node --env-file=.env buil
   Then the owner runs **Actions › Kodi add-on release › Run workflow** on `main`, which tags
   `v<version>` itself. (Claude's cloud sessions can't push tags; pushing a matching tag also
   works from a PC.)
+- **This fork's add-on has its own IDs** (`service.watchdeck.smokehole`), in `kodi-fork.json`; the build swaps
+  them in (`scripts/kodi-names.mjs`), so leave the original names in `kodi-addon/`. Play looks for both
+  (`HELPER_IDS` in `server/kodi.ts`). Leave all of this out of anything offered to the original repo.
 - The **Kodi add-on release** workflow builds the zip (with the `TMDB_READ_TOKEN` secret built in),
   runs `npm run kodi:repo`, publishes the release (zips + `.sha256`) and deploys `dist/pages` to
-  GitHub Pages, so boxes with `repository.watchdeck` update within a day.
+  GitHub Pages, so boxes with `repository.watchdeck.smokehole` update within a day.
 - Bump `kodi-repository/addon.xml`'s version only when the repository add-on itself changes.
 - Locally: `npm run build`, `npm run kodi:zip` (token from `.env`), `npm run kodi:repo`.
 - Setup for a fresh `.env`: copy `.env.example`; `SESSION_SECRET` in PowerShell:

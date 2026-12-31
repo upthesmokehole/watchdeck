@@ -27,16 +27,17 @@
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { names, rename } from './kodi-names.mjs';
 import { writeZip } from './kodi-zip.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const dist = path.join(ROOT, 'dist');
 const pages = path.join(dist, 'pages');
 
-const SERVICE_ID = 'service.watchdeck';
-const REPO_ID = 'repository.watchdeck';
+const SERVICE_ID = names.serviceId;
+const REPO_ID = names.repositoryId;
 
-const slug = process.env.GITHUB_REPOSITORY ?? 'aLderzz/watchdeck';
+const slug = process.env.GITHUB_REPOSITORY ?? names.source.replace('https://github.com/', '');
 const [owner, name] = slug.split('/');
 // Pages addresses are always lower case; Releases keep the repo's own spelling.
 const PAGES = `https://${owner.toLowerCase()}.github.io/${name}/`;
@@ -75,10 +76,10 @@ function entry(xml, zipPath) {
 
 // --- Repository add-on zip -----------------------------------------------------
 
-const repoXml = readFileSync(path.join(ROOT, 'kodi-repository', 'addon.xml'), 'utf8')
+const repoXml = rename(readFileSync(path.join(ROOT, 'kodi-repository', 'addon.xml'), 'utf8'))
 	.replaceAll('@PAGES@', PAGES)
 	.replaceAll('@RELEASES@', RELEASES);
-const repoVersion = repoXml.match(/<addon id="repository\.watchdeck"[^>]*\bversion="([^"]+)"/)?.[1];
+const repoVersion = repoXml.match(/<addon id="[^"]*"[^>]*\bversion="([^"]+)"/)?.[1];
 if (!repoVersion) throw new Error('kodi-repository/addon.xml has no version');
 
 const icon = readFileSync(path.join(ROOT, 'kodi-addon', 'resources', 'media', 'icon.png'));
@@ -97,7 +98,7 @@ writeSha256(serviceZip);
 rmSync(pages, { recursive: true, force: true });
 mkdirSync(pages, { recursive: true });
 
-const serviceXml = readFileSync(path.join(ROOT, 'kodi-addon', 'addon.xml'), 'utf8').replace(
+const serviceXml = rename(readFileSync(path.join(ROOT, 'kodi-addon', 'addon.xml'), 'utf8')).replace(
 	'@VERSION@',
 	version
 );
@@ -134,10 +135,10 @@ writeFileSync(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watchdeck repository for Kodi</title>
+<title>${names.repositoryName} for Kodi</title>
 </head>
 <body>
-<h1>Watchdeck repository for Kodi</h1>
+<h1>${names.repositoryName} for Kodi</h1>
 <p>Install this once, then Kodi keeps Watchdeck up to date by itself.</p>
 <p><a href="${repoName}">${repoName}</a></p>
 <p>Files Kodi reads: <a href="addons.xml">addons.xml</a>, <a href="addons.xml.sha256">addons.xml.sha256</a></p>
@@ -145,7 +146,7 @@ writeFileSync(
 <li>In Kodi: Settings › System › Add-ons: turn on <b>Unknown sources</b>.</li>
 <li>Settings › File manager › Add source: <code>${PAGES}</code></li>
 <li>Add-ons › Install from zip file: pick that source, then <code>${repoName}</code>.</li>
-<li>Add-ons › Install from repository › Watchdeck repository › Services › Watchdeck.</li>
+<li>Add-ons › Install from repository › ${names.repositoryName} › Services › ${names.serviceName}.</li>
 </ol>
 <p>Latest Watchdeck: ${version}. <a href="https://github.com/${slug}">Source and instructions</a>.</p>
 </body>

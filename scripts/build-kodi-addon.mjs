@@ -36,10 +36,11 @@ import {
 	writeFileSync
 } from 'node:fs';
 import path from 'node:path';
+import { names, rename } from './kodi-names.mjs';
 import { listFiles, writeZip } from './kodi-zip.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const ADDON_ID = 'service.watchdeck';
+const ADDON_ID = names.serviceId;
 const NODE_LINE = 'latest-v22.x';
 /** Folder name in the add-on → nodejs.org's name for the build. service.py picks the folder. */
 const RUNTIMES = { arm: 'linux-armv7l', arm64: 'linux-arm64' };
@@ -92,6 +93,12 @@ mkdirSync(work, { recursive: true });
 rmSync(stage, { recursive: true, force: true });
 
 cpSync(path.join(ROOT, 'kodi-addon'), stage, { recursive: true });
+// This copy's own ID and name (a fork has its own; see kodi-names.mjs).
+for (const rel of listFiles(stage)) {
+	if (!/\.(xml|py|po|mjs)$/.test(rel)) continue;
+	const file = path.join(stage, rel);
+	writeFileSync(file, rename(readFileSync(file, 'utf8')));
+}
 const addonXml = path.join(stage, 'addon.xml');
 writeFileSync(addonXml, readFileSync(addonXml, 'utf8').replace('@VERSION@', version));
 // The MIT licence asks for its notice in every copy, and Kodi add-ons

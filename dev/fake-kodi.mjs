@@ -13,7 +13,7 @@
 import http from 'node:http';
 import { pathToFileURL } from 'node:url';
 
-export function fakeKodi({ user = 'kodi', pass = 'kodi', addon = '0.10.0' } = {}) {
+export function fakeKodi({ user = 'kodi', pass = 'kodi', addon = '0.10.0', addonId = 'service.watchdeck.smokehole' } = {}) {
 	const s = { playing: null, startedAt: 0, base: 0, paused: false, down: false, queue: [], subtitle: null, audio: 0, log: [] };
 	const auth = 'Basic ' + Buffer.from(`${user}:${pass}`).toString('base64');
 	const TOTAL = 3060;
@@ -35,10 +35,11 @@ export function fakeKodi({ user = 'kodi', pass = 'kodi', addon = '0.10.0' } = {}
 		'Application.GetProperties': () => ({ name: 'Kodi', version: { major: 21, minor: 3 } }),
 		'Addons.GetAddonDetails': (p) => {
 			if (p.addonid === 'plugin.video.pov') return { addon: { version: '6.12.10', enabled: true } };
-			if (p.addonid === 'service.watchdeck' && addon) return { addon: { version: addon, enabled: true } };
+			if (p.addonid === addonId && addon) return { addon: { version: addon, enabled: true } };
 			throw new Refused();
 		},
-		'JSONRPC.NotifyAll': (p) => { if (p.message === 'play') fromPov(p.data.url); return 'OK'; },
+		'JSONRPC.NotifyAll': (p) => { // The add-on only listens to messages sent under its own ID.
+			if (p.message === 'play' && p.sender === addonId) fromPov(p.data.url); return 'OK'; },
 		'Playlist.Clear': () => { s.queue = []; return 'OK'; },
 		'Playlist.Add': (p) => { s.queue.push(p.item); return 'OK'; },
 		'Playlist.GetItems': () => ({ items: s.queue }),

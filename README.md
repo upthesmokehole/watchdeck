@@ -36,15 +36,20 @@ on your phone over home Wi-Fi.
 
 ## Install
 
+This is [upthesmokehole's fork](https://github.com/upthesmokehole/watchdeck) of
+[aLderzz's Watchdeck](https://github.com/aLderzz/watchdeck). It's a separate add-on in Kodi, so neither
+updates the other. If you have the original, turn it off first (Add-ons › My add-ons › Services ›
+Watchdeck › Disable): both want the same web address. You'll sign in and set up Home and Discover again.
+
 Install the Watchdeck repository once; Kodi then installs Watchdeck and keeps it up to date by
 itself (it checks once a day).
 
 1. In Kodi: Settings › System › Add-ons › turn on **Unknown sources**.
-2. Settings › File manager › **Add source**, enter `https://alderzz.github.io/watchdeck/` and name
+2. Settings › File manager › **Add source**, enter `https://upthesmokehole.github.io/watchdeck/` and name
    it `watchdeck`.
 3. Settings › Add-ons › **Install from zip file** › `watchdeck` ›
-   `repository.watchdeck-<version>.zip`.
-4. Add-ons › **Install from repository** › Watchdeck repository › Services › **Watchdeck** ›
+   `repository.watchdeck.smokehole-<version>.zip`.
+4. Add-ons › **Install from repository** › Watchdeck Smokehole repository › Services › **Watchdeck Smokehole** ›
    Install.
 5. On your phone, on the same Wi-Fi, open `http://<box name>.local` (for example
    `http://coreelec.local`) or the box's IP address. The add-on's settings have a **Show the address
@@ -53,13 +58,13 @@ itself (it checks once a day).
 
 In Chrome on Android, **Add to Home screen** gives Watchdeck its own icon.
 
-Without the repository: download `service.watchdeck-<version>.zip` from
-[Releases](https://github.com/aLderzz/watchdeck/releases), copy it to the box and use **Install from
+Without the repository: download `service.watchdeck.smokehole-<version>.zip` from
+[Releases](https://github.com/upthesmokehole/watchdeck/releases), copy it to the box and use **Install from
 zip file**. Updates then need the same steps each time (settings and sign-ins are kept).
 
 ## Settings in Kodi
 
-Add-ons › My add-ons › Services › Watchdeck › Configure:
+Add-ons › My add-ons › Services › Watchdeck Smokehole › Configure:
 
 - **TMDB token:** the zip has one built in; enter your own (themoviedb.org › Settings › API, the
   "API Read Access Token") to use that instead.
@@ -79,8 +84,8 @@ Add-ons › My add-ons › Services › Watchdeck › Configure:
 
 ## Upcoming
 
-- **"I've watched this"** (being tested): mark a whole show, up to a season or the latest episode, and changes made while Trakt or MDBList is down are sent later.
-- **Missed-watch check** (being tested): notices when something finished on Kodi wasn't recorded, and adds it.
+- **"I've watched this"** (0.12.0, being tested): mark a whole show, up to a season or the latest episode, and changes made while Trakt or MDBList is down are sent later.
+- **Missed-watch check** (0.12.0, being tested): notices when something finished on Kodi wasn't recorded, and adds it.
 - **Black glass look** (0.11.0, being tested): dark or light, artwork behind glass panels, a five-section Home, one-page Now playing, a More page and a poster Calendar.
 - **Cast and info while watching** (0.11.0, being tested): who's in what's playing, and what else you've seen them in.
 - **One-tap +** (0.11.0, being tested): on every poster, with Undo. Also Coming up and trending on Home, and a full-screen Now playing.

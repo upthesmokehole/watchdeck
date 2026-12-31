@@ -1,0 +1,8 @@
+{
+	"serviceId": "service.watchdeck.smokehole",
+	"serviceName": "Watchdeck Smokehole",
+	"repositoryId": "repository.watchdeck.smokehole",
+	"repositoryName": "Watchdeck Smokehole repository",
+	"provider": "aLderzz, upthesmokehole",
+	"source": "https://github.com/upthesmokehole/watchdeck"
+}
