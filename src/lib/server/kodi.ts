@@ -78,7 +78,7 @@ export const LOCAL_ID = 'local';
  * Watchdeck runs anywhere else. It is always 127.0.0.1, and the add-on passes
  * in Kodi's own web server port and login, so nobody has to type them.
  */
-function localDevice(): KodiDevice | null {
+export function localDevice(): KodiDevice | null {
 	const port = Number(env.KODI_LOCAL_PORT);
 	if (!Number.isInteger(port) || port <= 0) return null;
 	return {
@@ -241,11 +241,12 @@ export function povQuery(target: PlayTarget, sources: KodiPrefs['sources']): str
 /** Start playback. Kodi answers straight away; POV then finds a source on the TV. */
 export async function play(device: KodiDevice, target: PlayTarget, prefs: KodiPrefs) {
 	const file = `plugin://${POV_ID}/${povQuery(target, prefs.sources)}`;
-	if (await hasPlayHelper(device)) {
+	const helper = await playHelper(device);
+	if (helper) {
 		// Also clears an item an older Watchdeck left queued, which Kodi would replay.
 		await rpc(device, 'Playlist.Clear', { playlistid: VIDEO });
 		await rpc(device, 'JSONRPC.NotifyAll', {
-			sender: HELPER_ID,
+			sender: helper,
 			message: 'play',
 			data: { url: file }
 		});
@@ -260,31 +261,43 @@ export async function play(device: KodiDevice, target: PlayTarget, prefs: KodiPr
  * than anything JSON-RPC offers. Any box with it installed and on gets that way,
  * whichever Watchdeck sends the Play; other boxes use playFromQueue.
  */
-const HELPER_ID = 'service.watchdeck';
+// Which add-on it is: this fork's own (kodi-fork.json), or the original on another box.
+const HELPER_IDS = ['service.watchdeck.smokehole', 'service.watchdeck'];
 const HELPER_SINCE = [0, 9, 4];
-const helperCache = new Map<string, { has: boolean; until: number }>();
+const helperCache = new Map<string, { id: string | null; until: number }>();
 
-async function hasPlayHelper(device: KodiDevice): Promise<boolean> {
+/** The add-on to ask, or null when the box has none that's on and new enough. */
+async function playHelper(device: KodiDevice): Promise<string | null> {
 	const key = `${device.host}:${device.port}`;
 	const hit = helperCache.get(key);
-	if (hit && hit.until > Date.now()) return hit.has;
-	let has = false;
+	if (hit && hit.until > Date.now()) return hit.id;
+	let id: string | null = null;
+	for (const addonid of HELPER_IDS) {
+		if (await helperReady(device, addonid)) {
+			id = addonid;
+			break;
+		}
+	}
+	// Ten minutes, so an add-on update is picked up soon without asking on every Play.
+	helperCache.set(key, { id, until: Date.now() + 10 * 60_000 });
+	return id;
+}
+
+async function helperReady(device: KodiDevice, addonid: string): Promise<boolean> {
 	try {
 		const { addon } = await rpc<{ addon: { version: string; enabled: boolean } }>(
 			device,
 			'Addons.GetAddonDetails',
-			{ addonid: HELPER_ID, properties: ['version', 'enabled'] }
+			{ addonid, properties: ['version', 'enabled'] }
 		);
 		const v = addon.version.split('.').map(Number);
 		const newer = HELPER_SINCE.findIndex((n, i) => (v[i] ?? 0) !== n);
-		has = addon.enabled && (newer === -1 || (v[newer] ?? 0) > HELPER_SINCE[newer]);
+		return addon.enabled && (newer === -1 || (v[newer] ?? 0) > HELPER_SINCE[newer]);
 	} catch (err) {
 		// Kodi answers "Invalid params" for an add-on that isn't installed.
-		if (!(err instanceof KodiError && err.code === -32602)) throw err;
+		if (err instanceof KodiError && err.code === -32602) return false;
+		throw err;
 	}
-	// Ten minutes, so an add-on update is picked up soon without asking on every Play.
-	helperCache.set(key, { has, until: Date.now() + 10 * 60_000 });
-	return has;
 }
 
 /**

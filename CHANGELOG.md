@@ -3,6 +3,26 @@
 How Watchdeck was built, phase by phase, newest first. This was the README's "Status" section
 until the project went public; the README now covers installing and using it.
 
+0.12.0, this fork's own Kodi add-on (31 December 2026):
+
+- **Its own add-on:** the fork installs as Watchdeck Smokehole (`service.watchdeck.smokehole`), with its own repository, so updates to the original can't replace it. Settings, sign-ins and layouts are separate from the original's.
+- **Play** works with this add-on or the original on the box, whichever is on.
+- **One place for the names:** `kodi-fork.json`. The build fills them in.
+
+0.12.0, missed-watch check (31 December 2026):
+
+- **Why:** POV tells Trakt or MDBList only once that you've finished something. If that try fails, the watch is lost, though POV still shows it as watched.
+- **What it does:** when something passes 80% on this box's Kodi, Watchdeck checks five minutes later that it was recorded, and adds it with the time you watched it if not. Settings shows the last five results.
+- **Off until you turn it on** (Settings › Missed watches, only in the Kodi add-on). It counts everything watched on that box as yours, so it's on for one account at a time.
+- **MDBList:** the check finishes when you next open Watchdeck, because your key is only on your phone. It normally takes one request. Trakt checks finish by themselves.
+- **Left alone:** specials, rewatches (they already count as watched) and anything whose name in Kodi doesn't match TMDB's. Something watched before its listed air date is checked once that has passed.
+
+0.12.0, "I've watched this" (30 December 2026):
+
+- **I've watched:** a button on every show's page marks the whole show so far, everything up to a season, or just the latest episode, dated today or when each episode aired. Only aired episodes you haven't already watched are sent, so nothing is counted twice, and there's an Undo.
+- **Nothing lost in an outage:** if Trakt, MDBList or TMDB can't be reached, or MDBList's daily limit is used up, a change (the +, watched marks, ticks, dropping a show) is saved on the box and sent later with the time you tapped. A line at the top says how many are waiting, with Try now. Before sending, Watchdeck checks what's already recorded.
+- **When they're sent:** Trakt changes go out by themselves. MDBList ones go out while the app is open, because your API key is only kept in your phone's cookie. The file (`waiting-edits.json` in the data folder) never holds a key or token.
+
 0.11.0, black glass look and fewer taps, by upthesmokehole (#22) (29 December 2026):
 
 - **New look:** near-black, with each page's own artwork blurred and nearly grey behind see-through panels. Red means play, a date or what's selected, and nothing else. Pictures are slightly dimmed so they're easier on the eyes at night. The typeface is DM Sans (bundled).
